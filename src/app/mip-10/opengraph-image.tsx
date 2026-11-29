@@ -72,7 +72,7 @@ export default function Image() {
             color: "#6b6259",
           }}
         >
-          one root per block · chunk owners from a public seed · draft
+          one root per block · chunk owners from a public seed · in review
         </div>
       </div>
     ),

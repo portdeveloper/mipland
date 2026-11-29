@@ -115,8 +115,8 @@ describe("MIP-16 reorg handling", () => {
 });
 
 describe("MIP-16 copy", () => {
-  it("states Draft status and that no Monad release serves it", () => {
-    expect(en.mip16.hero.desc).toContain("MIP-16 is a Draft");
+  it("states Review status and that no Monad release serves it", () => {
+    expect(en.mip16.hero.desc).toContain("MIP-16 is in Review");
     expect(en.mip16.hero.desc).toContain("-32601");
     expect(en.footer.mip16Note).toContain("October 13, 2026");
     expect(en.mip16.takeaways.openQuestion).toContain("#89");

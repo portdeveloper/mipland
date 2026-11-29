@@ -44,4 +44,4 @@ slots in the same page, so software must not hardcode legacy per-slot costs.
 
 ## Discussion link
 
-https://mipland.org/mip-8
+https://mipland.com/mip-8

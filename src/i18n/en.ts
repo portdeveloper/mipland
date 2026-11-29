@@ -710,7 +710,7 @@ const en = {
       seedDesc: "Round, a 2,048 ms time bucket and the leader's key decide which validator gets each chunk.",
       commitValue: "1 commitment",
       commitDesc: "per round. A validator drops chunks that carry a different one.",
-      desc: "MIP-10 is a Draft from Category Labs. It changes how the round's leader (the spec calls it the author) splits a block proposal into chunks and sends them to the other validators. Since v0.16.2, Monad testnet and mainnet publish proposals in this format and still accept the old one.",
+      desc: "MIP-10 is in Review. Category Labs wrote it. It changes how the round's leader (the spec calls it the author) splits a block proposal into chunks and sends them to the other validators. Since v0.16.2, Monad testnet and mainnet publish proposals in this format and still accept the old one.",
     },
     roots: {
       title: "One root for the whole block",
@@ -868,7 +868,7 @@ const en = {
       card3Desc:
         "One root per block would let validators vote after one verified chunk (a forthcoming MIP), let nodes sync old blocks as chunks from many peers, and turn two signed headers for one round into proof of equivocation. None of these are part of MIP-10.",
       openQuestion:
-        "MIP-10 is still a Draft and can change. Secondary RaptorCast, which carries proposals on to full nodes, uses the same encoding, but its routing is outside this MIP.",
+        "MIP-10 is in Review and can still change. Secondary RaptorCast, which carries proposals on to full nodes, uses the same encoding, but its routing is outside this MIP.",
     },
   },
   mip11: {
@@ -1214,7 +1214,7 @@ const en = {
       joinDesc: "for logs plus their transactions and blocks. Each related object comes back once.",
       pageValue: "Whole blocks",
       pageDesc: "per page. A page never ends halfway through a block.",
-      desc: "MIP-16 is a Draft. It adds five JSON-RPC methods for reading chain history with server-side filters, field selection and joins. No Monad client release serves them yet: the public RPC answers eth_queryLogs with -32601, method not found.",
+      desc: "MIP-16 is in Review. It adds five JSON-RPC methods for reading chain history with server-side filters, field selection and joins. No Monad client release serves them yet: the public RPC answers eth_queryLogs with -32601, method not found.",
     },
     problem: {
       title: "What takes many calls today",
@@ -1401,7 +1401,7 @@ const en = {
       card3Desc:
         "These are five new methods in the eth_ namespace. No existing method changes, and the spec describes nothing Monad-specific, so other EVM chains could adopt them.",
       openQuestion:
-        "MIP-16 is a Draft. An open pull request (monad-crypto/MIPs #89) would move it to Review and change some details: \"all\" instead of true to select every field, an includeReverted filter instead of isTopLevel for traces and transfers, a reverted field on traces, and DELEGATECALL and CALLCODE frames no longer counting as transfers. The block-aligned pages, joins and error codes shown here are the same in both versions. On the client side, a monad-bft pull request (#2945) that starts the indexing backend is open.",
+        "MIP-16 moved to Review on November 19, 2026 (monad-crypto/MIPs #89). That change also altered some details: \"all\" instead of true to select every field, an includeReverted filter instead of isTopLevel for traces and transfers, a reverted field on traces and transfers, and DELEGATECALL and CALLCODE frames no longer counting as transfers. This page has not been re-checked against the Review text. On the client side, a monad-bft pull request (#2945) that starts the indexing backend is open.",
     },
   },
   clearSigning: {
@@ -1531,12 +1531,12 @@ const en = {
       "MIP-11 is a Draft and is not active on any network. Verified against the specification, the official release notes and the staking API reference on October 11, 2026.",
     mip12ActivationSource: "Official activation evidence (release notes)",
     mip10Note:
-      "MIP-10 is a Draft. Since v0.16.2, Monad testnet and mainnet publish proposals in the v1 format and still accept v0 (stage 3 of 4). Verified against the specification, the official release notes and monad-bft on October 13, 2026.",
+      "MIP-10 is in Review. Since v0.16.2, Monad testnet and mainnet publish proposals in the v1 format and still accept v0 (stage 3 of 4). Verified against the specification, the official release notes and monad-bft on October 13, 2026.",
     mip10RolloutSource: "Rollout in the release notes (v0.16.2)",
     mip15Note:
       "MIP-15 is in Review and is not active on any network. Verified against the specification and the official release notes on October 10, 2026.",
     mip16Note:
-      "MIP-16 is a Draft. No Monad client release serves these methods: rpc.monad.xyz and testnet-rpc.monad.xyz answer -32601. Verified against the specification, the official release notes and the public RPC on October 13, 2026.",
+      "MIP-16 is in Review. No Monad client release serves these methods: rpc.monad.xyz and testnet-rpc.monad.xyz answer -32601. Verified against the specification, the official release notes and the public RPC on October 13, 2026.",
     mip18Note:
       "MIP-18 is in Review and is not active on any network. It needs MIP-7, which is also in Review. Verified against the specification and the official release notes on October 11, 2026.",
   },

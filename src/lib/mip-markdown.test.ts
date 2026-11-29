@@ -147,7 +147,7 @@ describe(".md route handlers", () => {
   it("mip-10.md serves status, rollout stage, and the assignment seed", async () => {
     const body = await (await mip10MarkdownRoute()).text();
 
-    expect(body).toContain("**Proposal status:** Draft");
+    expect(body).toContain("**Proposal status:** Review");
     expect(body).toContain("stage 3 of the spec's four-stage rollout");
     expect(body).toContain("LE64(floor(unix_ts_ms / 2048))");
     expect(body).toContain("5abe8ccd319828dfc999877f14af93012ee75f6f");
@@ -156,7 +156,7 @@ describe(".md route handlers", () => {
   it("mip-16.md serves status, the pagination rule, and the pinned spec", async () => {
     const body = await (await mip16MarkdownRoute()).text();
 
-    expect(body).toContain("**Proposal status:** Draft");
+    expect(body).toContain("**Proposal status:** Review");
     expect(body).toContain("`cursorBlock + 1` in `asc`");
     expect(body).toContain("-32005");
     expect(body).toContain("5abe8ccd319828dfc999877f14af93012ee75f6f");

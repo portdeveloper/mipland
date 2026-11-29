@@ -10,7 +10,7 @@ import DiscussionCtaSection from "@/components/DiscussionCtaSection";
 import FooterSection from "@/components/FooterSection";
 
 const DESCRIPTION =
-  "MIP-10 is a Draft. Watch a block proposal split into chunks under one Merkle root, see which validator gets each chunk and why, and what a validator rejects.";
+  "MIP-10 is in Review. Watch a block proposal split into chunks under one Merkle root, see which validator gets each chunk and why, and what a validator rejects.";
 
 export const metadata: Metadata = {
   title: "MIP-10: Deterministic RaptorCast",

@@ -5,7 +5,7 @@ MIP describes a self-contained change to the EVM execution layer, gas schedule,
 storage model, or consensus interface, along with rationale, compatibility
 notes, and a path to activation.
 
-## Currently live on mipland.org
+## Currently live on mipland.com
 
 - **MIP-3: Linear Memory.** Final, active on Monad mainnet since the
   MONAD_NINE upgrade on March 19, 2026. Replaces the EVM's quadratic
@@ -21,7 +21,7 @@ notes, and a path to activation.
 - **MIP-8: Page-ified Storage.** Final, active on Monad mainnet since the
   MONAD_TEN upgrade on September 2, 2026. Groups 128 storage slots into 4 KB
   pages and charges cold access per page instead of per slot; see `mip-8.md`.
-- **MIP-10: Deterministic RaptorCast.** Draft, rolling out: since v0.16.2
+- **MIP-10: Deterministic RaptorCast.** In Review, rolling out: since v0.16.2
   (mainnet September 10, 2026) nodes publish block proposals in the v1 format
   and still accept v0. Puts every chunk of a proposal under one Merkle root and
   derives which validator gets each chunk from a public seed; see `mip-10.md`.
@@ -39,7 +39,7 @@ notes, and a path to activation.
   network. Adopts six EIPs from Ethereum's Glamsterdam upgrade (EIP-7708,
   EIP-7843, EIP-7981, EIP-7997, EIP-8024, EIP-8246) and explains why Monad
   leaves the others out; see `mip-15.md`.
-- **MIP-16: JSON-RPC Query Methods.** Draft, not served by any Monad client
+- **MIP-16: JSON-RPC Query Methods.** In Review, not served by any Monad client
   release (the public RPC answers `-32601`). Adds `eth_queryBlocks`,
   `eth_queryTransactions`, `eth_queryLogs`, `eth_queryTraces` and
   `eth_queryTransfers`, with server-side filters, field selection, joins and
@@ -49,5 +49,5 @@ notes, and a path to activation.
   under MIP-7's extension prefix, 2 gas each; see `mip-18.md`.
 
 Other proposals in the monad-crypto/MIPs repository have no explainer on
-mipland.org yet. The home page lists every MIP and MRC with its current
+mipland.com yet. The home page lists every MIP and MRC with its current
 status.

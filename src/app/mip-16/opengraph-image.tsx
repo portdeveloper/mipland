@@ -73,7 +73,7 @@ export default function Image() {
             color: "#6b6259",
           }}
         >
-          filters · joins · block-aligned pages · draft
+          filters · joins · block-aligned pages · in review
         </div>
       </div>
     ),

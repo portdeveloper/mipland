@@ -1,6 +1,6 @@
 # MIP-10: Deterministic RaptorCast
 
-**Proposal status:** Draft
+**Proposal status:** Review
 
 **Network status:** Rolling out. Since v0.16.2 (testnet September 3, 2026; mainnet September 10, 2026), nodes publish block proposals in the v1 format and still accept v0. That is stage 3 of the spec's four-stage rollout. Stage 4 (v1 only) is not in any release yet. Two spec rules, canonical tree depth and reserved bits (monad-bft #3247) and the `EncodingCommitment` fix (monad-bft #3248), merged on October 5, 2026 and are not in v0.16.2.
 

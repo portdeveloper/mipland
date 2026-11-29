@@ -1,8 +1,8 @@
 # MIP-16: JSON-RPC Query Methods
 
-**Proposal status:** Draft
+**Proposal status:** Review
 
-**Network status:** Not served by any Monad client release. On October 13, 2026, `rpc.monad.xyz` and `testnet-rpc.monad.xyz` answered `eth_queryBlocks` with `-32601` (method not found), and the official release notes do not mention the methods. A monad-bft pull request that starts the indexing backend ([#2945](https://github.com/category-labs/monad-bft/pull/2945)) is open. An open MIPs pull request ([#89](https://github.com/monad-crypto/MIPs/pull/89)) would move MIP-16 to Review; see "Pending revision" below.
+**Network status:** Not served by any Monad client release. On October 13, 2026, `rpc.monad.xyz` and `testnet-rpc.monad.xyz` answered `eth_queryBlocks` with `-32601` (method not found), and the official release notes do not mention the methods. A monad-bft pull request that starts the indexing backend ([#2945](https://github.com/category-labs/monad-bft/pull/2945)) is open. MIPs pull request [#89](https://github.com/monad-crypto/MIPs/pull/89) moved MIP-16 to Review; see "Review revision" below.
 
 **Verified:** October 13, 2026, against the [canonical MIP-16 specification](https://github.com/monad-crypto/MIPs/blob/5abe8ccd319828dfc999877f14af93012ee75f6f/MIPs/MIP-16.md), the [official release notes](https://docs.monad.xyz/developer-essentials/changelog/releases) and the public RPC endpoints.
 
@@ -85,14 +85,14 @@ Each method has its own availability window on a node, so a node can hold all bl
 
 The spec expects servers to cap response size or execution time and to apply rate limits and per-key quotas. Joins and field selection change the worst-case work per request, so relations and fields should be validated strictly. Results near the tip are not final, so clients that store results need the reorg procedure above.
 
-## Pending revision
+## Review revision
 
-Open pull request [monad-crypto/MIPs #89](https://github.com/monad-crypto/MIPs/pull/89) (last updated October 8, 2026, not merged) would move MIP-16 to Review and change some details: `"all"` instead of `true` to select every field; `includeReverted` instead of `isTopLevel` as the trace and transfer filter; a `reverted` field on traces instead of `status`; `DELEGATECALL` and `CALLCODE` frames no longer count as transfers; empty `topics` entries act as wildcards; unknown request keys are rejected; and a normative appendix of Monad response schemas at `MONAD_TEN`. Pagination, joins, reorg handling and error codes are unchanged. Until it merges, the merged Draft above is the canonical text.
+[monad-crypto/MIPs #89](https://github.com/monad-crypto/MIPs/pull/89) merged on November 19, 2026. It moved MIP-16 to Review and changed some details: `"all"` instead of `true` to select every field; `includeReverted` instead of `isTopLevel` as the trace and transfer filter; a `reverted` field on traces and transfers instead of `status`; `DELEGATECALL` and `CALLCODE` frames no longer count as transfers; `null` entries in `topics` act as wildcards; unknown request keys are rejected; and a normative appendix of Monad response schemas at `MONAD_TEN`. The sections above describe the Draft text at the pinned revision and have not been re-checked against the Review text.
 
 ## Sources
 
 - [Canonical MIP-16 specification (pinned revision)](https://github.com/monad-crypto/MIPs/blob/5abe8ccd319828dfc999877f14af93012ee75f6f/MIPs/MIP-16.md): status, request and response shape, pagination, reorg handling and errors.
-- [monad-crypto/MIPs #89](https://github.com/monad-crypto/MIPs/pull/89): open revision moving MIP-16 to Review.
+- [monad-crypto/MIPs #89](https://github.com/monad-crypto/MIPs/pull/89): merged revision that moved MIP-16 to Review.
 - [monad-bft #2945](https://github.com/category-labs/monad-bft/pull/2945): open pull request adding the `monad-chain-data` crate behind the query methods.
 
 ## Discussion

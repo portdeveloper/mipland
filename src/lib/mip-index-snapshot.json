@@ -1,5 +1,5 @@
 {
-  "snapshotOf": "monad-crypto/MIPs@282d18125d6590447d9229550887581385649e48",
+  "snapshotOf": "monad-crypto/MIPs@fb172f8b85f85156c463f2496b056fc030c6b16c",
   "entries": [
     {
       "kind": "MIP",
@@ -46,7 +46,7 @@
     {
       "kind": "MIP",
       "number": 7,
-      "title": "Extension opcodes",
+      "title": "Extension Opcodes",
       "status": "Review",
       "specUrl": "https://mips.monad.xyz/MIPs/MIP-7"
     },
@@ -68,7 +68,7 @@
       "kind": "MIP",
       "number": 10,
       "title": "Deterministic RaptorCast",
-      "status": "Draft",
+      "status": "Review",
       "specUrl": "https://mips.monad.xyz/MIPs/MIP-10"
     },
     {
@@ -96,7 +96,7 @@
       "kind": "MRC",
       "number": 14,
       "title": "Account Attestation Registry",
-      "status": "Draft",
+      "status": "Review",
       "specUrl": "https://mips.monad.xyz/MRCs/MRC-14"
     },
     {
@@ -110,7 +110,7 @@
       "kind": "MIP",
       "number": 16,
       "title": "JSON-RPC Query Methods",
-      "status": "Draft",
+      "status": "Review",
       "specUrl": "https://mips.monad.xyz/MIPs/MIP-16"
     },
     {
@@ -126,6 +126,48 @@
       "title": "Call Stack Introspection Opcodes",
       "status": "Review",
       "specUrl": "https://mips.monad.xyz/MIPs/MIP-18"
+    },
+    {
+      "kind": "MIP",
+      "number": 19,
+      "title": "Reserve Balance-Compatible SETCODEFROM Opcode",
+      "status": "Draft",
+      "specUrl": "https://mips.monad.xyz/MIPs/MIP-19"
+    },
+    {
+      "kind": "MIP",
+      "number": 20,
+      "title": "Linear Code-Loading Costs",
+      "status": "Draft",
+      "specUrl": "https://mips.monad.xyz/MIPs/MIP-20"
+    },
+    {
+      "kind": "MIP",
+      "number": 21,
+      "title": "Large Contract Deployment Opcode",
+      "status": "Draft",
+      "specUrl": "https://mips.monad.xyz/MIPs/MIP-21"
+    },
+    {
+      "kind": "MRC",
+      "number": 22,
+      "title": "Large Contract Deployment Factory",
+      "status": "Draft",
+      "specUrl": "https://mips.monad.xyz/MRCs/MRC-22"
+    },
+    {
+      "kind": "MIP",
+      "number": 23,
+      "title": "Account-configurable Reserve Balance",
+      "status": "Draft",
+      "specUrl": "https://mips.monad.xyz/MIPs/MIP-23"
+    },
+    {
+      "kind": "MIP",
+      "number": 24,
+      "title": "SLH-DSA Verification Precompile",
+      "status": "Draft",
+      "specUrl": "https://mips.monad.xyz/MIPs/MIP-24"
     }
   ]
 }

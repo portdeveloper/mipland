@@ -16,7 +16,7 @@ export type ChatConfig = {
 export const DEFAULT_CONFIG: ChatConfig = {
   systemPrompt:
     "You are the MIP assistant for Monad. Use the knowledge bundle below as " +
-    "your source of truth for MIP content. The user is browsing mipland.org.\n\n" +
+    "your source of truth for MIP content. The user is browsing mipland.com.\n\n" +
     "If a separate system message tells you what page the user is currently " +
     "viewing, treat the following as on-topic questions about the MIP that " +
     "page is about:\n" +

@@ -10,7 +10,7 @@ import DiscussionCtaSection from "@/components/DiscussionCtaSection";
 import FooterSection from "@/components/FooterSection";
 
 const DESCRIPTION =
-  "MIP-16 is a Draft. Build eth_queryLogs and the other four query methods, step through block-aligned pages, and catch a reorg between pages.";
+  "MIP-16 is in Review. Build eth_queryLogs and the other four query methods, step through block-aligned pages, and catch a reorg between pages.";
 
 export const metadata: Metadata = {
   title: "MIP-16: JSON-RPC Query Methods",

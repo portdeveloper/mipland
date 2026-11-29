@@ -100,8 +100,8 @@ describe("MIP-10 validation and rollout", () => {
 });
 
 describe("MIP-10 copy", () => {
-  it("states Draft status and the stage-3 rollout", () => {
-    expect(en.mip10.hero.desc).toContain("MIP-10 is a Draft");
+  it("states Review status and the stage-3 rollout", () => {
+    expect(en.mip10.hero.desc).toContain("MIP-10 is in Review");
     expect(en.mip10.hero.desc).toContain("v0.16.2");
     expect(en.footer.mip10Note).toContain("stage 3 of 4");
     expect(en.footer.mip10Note).toContain("October 13, 2026");
