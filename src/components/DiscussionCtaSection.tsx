@@ -16,6 +16,16 @@ const FORUM_URLS: Record<string, string> = {
   "/mip-16": "https://forum.monad.xyz/t/mip-16-json-rpc-query-methods/546",
   "/mip-18":
     "https://forum.monad.xyz/t/mip-18-callstackdepth-and-callern-call-stack-introspection-opcodes/556",
+  "/mip-19":
+    "https://forum.monad.xyz/t/mip-19-reserve-balance-compatible-setcodefrom-opcode/572",
+  "/mip-20":
+    "https://forum.monad.xyz/t/mip-20-linear-code-loading-costs/593",
+  "/mip-21":
+    "https://forum.monad.xyz/t/mip-21-large-contract-deployment-opcode/594",
+  "/mip-23":
+    "https://forum.monad.xyz/t/mip-23-account-configurable-reserve-balance/598",
+  "/mip-24":
+    "https://forum.monad.xyz/t/mip-24-slh-dsa-verification-precompile/608",
 };
 
 export default function DiscussionCtaSection() {

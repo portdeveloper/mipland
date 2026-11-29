@@ -1515,6 +1515,451 @@ const en = {
       networkInfo: "Monad network info (chainId 143)",
     },
   },
+  mip19: {
+    hero: {
+      title: "Turning an EOA into a contract under reserve rules",
+      opcodeValue: "0xA7 SETCODEFROM",
+      opcodeDesc: "From EIP-8298. Sets the current account's code to that of another deployed account.",
+      windowValue: "k = 3 blocks",
+      windowDesc: "How long a migrated account stays under the reserve balance check.",
+      requiresValue: "MIP-4 + MIP-23",
+      requiresDesc: "It builds on reserve balance introspection and configurable reserves.",
+      desc: "MIP-19 is a Draft and is not active on any network. It adopts SETCODEFROM and adds rules so an account that swaps its delegation for regular code can't slip out of Monad's reserve balance check.",
+    },
+    problem: {
+      title: "Why Monad needs extra rules",
+      subtitle: "EIP-8298 lets an account replace its code. On Monad that collides with how consensus budgets gas.",
+      rows: {
+        lag: {
+          label: "Consensus lags",
+          text: "Consensus budgets block n against the state at the end of block n − 3. An account that adopted code in the last three blocks still looks delegated in that state.",
+        },
+        exempt: {
+          label: "Contracts are exempt",
+          text: "Accounts holding regular code are exempt from the reserve balance check today. An EOA that adopted code would become exempt and could have its balance drained.",
+        },
+        inflight: {
+          label: "In-flight transactions",
+          text: "Consensus can still admit transactions signed by the account's key for 3 blocks. Their gas has to stay payable.",
+        },
+      },
+      note: "k is RESERVE_BALANCE_DELAY_BLOCKS, 3 blocks.",
+    },
+    rules: {
+      title: "Who can adopt code",
+      subtitle: "When the current account holds a delegation indicator, SETCODEFROM halts unless one of two conditions holds.",
+      rows: {
+        sender: {
+          label: "It sent the transaction",
+          text: "The adopting transaction puts the account in the sender window, so the reserve check keeps covering it for the rest of the 3-block window.",
+        },
+        zero: {
+          label: "Its active reserve is 0",
+          text: "Consensus admits no transaction from an account with a zero reserve, so nothing can be in flight. A relayer or bundler runs the migration at least 3 blocks after the account sets its reserve to 0.",
+        },
+        other: {
+          label: "Otherwise",
+          text: "SETCODEFROM halts exceptionally, before SETCODEFROM_SOURCE_GAS is charged.",
+        },
+        create: {
+          label: "CREATE in the same frame",
+          text: "Monad restricts CREATE and CREATE2 in a frame that started with a delegated account. Adopting code doesn't lift that for the rest of the frame. Frames that start afterwards can create contracts.",
+        },
+      },
+      note: "Accounts without a delegation indicator follow EIP-8298 as written.",
+    },
+    inflight: {
+      title: "What happens to in-flight transactions",
+      subtitle: "A transaction signed by the old key can already be sequenced when the account adopts code. Execution includes it and fails it.",
+      rows: {
+        s1: {
+          label: "Still validated",
+          text: "Signature, chain id, gas limit, intrinsic gas and the sender's balance are checked as today.",
+        },
+        s2: {
+          label: "Nonce not compared",
+          text: "The transaction's nonce is not validated against the sender's. The sender's nonce becomes one above the larger of the two.",
+        },
+        s3: {
+          label: "Fees charged",
+          text: "The transaction pays for its full gas limit. The receipt has status 0.",
+        },
+        s4: {
+          label: "Nothing runs",
+          text: "No value moves, no code runs, no contract is created and no log is emitted. The authorization list is still processed.",
+        },
+        s5: {
+          label: "One failed frame",
+          text: "The trace has one top-level frame that fails with a dedicated status.",
+        },
+      },
+      note: "Consensus must not sequence further transactions from a sender that holds regular code in the state it validates against.",
+    },
+    takeaways: {
+      title: "Who this affects",
+      card1Who: "Wallets and smart account teams",
+      card1Title: "Two ways to migrate an EOA",
+      card1Desc: "Self-sent, which works as in EIP-8298, or through a relayer after setting the reserve to 0 and waiting 3 blocks.",
+      card2Who: "Explorers and deployment tools",
+      card2Title: "contractAddress on failed creations",
+      card2Desc: "For an in-flight creation transaction, interfaces must report the address of its top-level frame, derived from the sender's nonce in execution. The address derived from the transaction's own nonce can hold a live contract.",
+      card3Who: "Contracts using MIP-4",
+      card3Title: "dippedIntoReserve can be true for a contract",
+      card3Desc: "Until now only accounts with empty code or a delegation indicator could dip into reserve. A migrated account can too, in its adopting transaction and for the window after.",
+      openQuestion: "The Backwards Compatibility and Security Considerations sections say \"Needs discussion\" and the test cases are TBD. The spec says the design is currently incompatible with MCP and the Cadence consensus architecture, and that another MIP will revise it.",
+    },
+  },
+  mip20: {
+    hero: {
+      title: "Pay for the code you load",
+      flatValue: "10,100 gas",
+      flatDesc: "A cold access to any contract today, whether it is 1 byte or 128 KiB.",
+      formulaValue: "base + per word",
+      formulaDesc: "The proposed charge for a cold code load, by code size.",
+      tbdValue: "TBD",
+      tbdDesc: "All three new constants. Benchmarking is pending.",
+      desc: "MIP-20 is a Draft and is not active on any network. It replaces the flat price for loading contract code with one that grows with code size. The spec has not set the constants yet.",
+    },
+    ops: {
+      title: "What counts as loading code",
+      subtitle: "Each of these loads the code of one address. The charge applies when that code hasn't been loaded earlier in the transaction.",
+      rows: {
+        calls: {
+          label: "CALL, CALLCODE, DELEGATECALL, STATICCALL",
+          text: "Load the code at the call's address. If it holds an EIP-7702 delegation indicator, the delegation target's code is loaded instead.",
+        },
+        extcodecopy: {
+          label: "EXTCODECOPY",
+          text: "Loads code when size is non-zero and the offset is inside the code. It does not follow delegation indicators. A copy that overlaps the code at all is charged for the whole code.",
+        },
+        to: {
+          label: "Transaction to address",
+          text: "Its code is charged at the start of execution, from the gas left after intrinsic gas. Nothing is charged for this today.",
+        },
+        notLoads: {
+          label: "EXTCODESIZE, EXTCODEHASH, BALANCE",
+          text: "Not code loads. They pay only the account access cost, whatever the code size.",
+        },
+        empty: {
+          label: "Empty code, precompiles",
+          text: "No code is loaded, so there is no charge.",
+        },
+      },
+      note: "G_code = CODE_LOAD_BASE_COST + CODE_LOAD_WORD_COST × ceil(code size / 32)",
+    },
+    warm: {
+      title: "A separate warm set for code",
+      subtitle: "Warm accounts and warm code are tracked separately. Warm code is keyed by code hash.",
+      rows: {
+        hash: {
+          label: "Keyed by code hash",
+          text: "Addresses with identical code share one entry. After the first load, calls to the others pay no code charge. The spec's example is factory-deployed pools called in a multi-hop swap.",
+        },
+        separate: {
+          label: "Separate from accounts",
+          text: "If warming an account also warmed its code, a BALANCE followed by a CALL would load the code for free.",
+        },
+        created: {
+          label: "New contracts start warm",
+          text: "The creator already has the deployed code in hand.",
+        },
+        accessList: {
+          label: "Access lists don't warm code",
+          text: "Their price is fixed at validation and can't depend on code size.",
+        },
+        revert: {
+          label: "Rolled back on revert",
+          text: "Entries added in a frame that reverts or halts are removed.",
+        },
+      },
+      note: "The set starts empty in every transaction.",
+    },
+    takeaways: {
+      title: "Who this affects",
+      card1Who: "Contract developers",
+      card1Title: "Cost follows code size",
+      card1Desc: "Cold calls and EXTCODECOPY are charged by the size of the code. The spec says small contracts may get cheaper to load and large ones more expensive, depending on the final constants.",
+      card2Who: "Relayers and fixed gas budgets",
+      card2Title: "Hard-coded gas can run out",
+      card2Desc: "A transaction to a contract pays a new charge at the start of execution. Budgets that cover nested code loads are affected. Gas estimation accounts for the new costs.",
+      card3Who: "Data contracts",
+      card3Title: "Reads are charged by the whole contract",
+      card3Desc: "Contracts that store data as code and read it with EXTCODECOPY pay according to the size of the data contract.",
+      openQuestion: "COLD_ACCOUNT_ACCESS_COST, CODE_LOAD_BASE_COST and CODE_LOAD_WORD_COST are all TBD. Test cases and the reference implementation are marked TODO. If a cold call ends up below the 2,300 gas stipend, the spec plans to discuss the effect on contracts that rely on the stipend.",
+    },
+  },
+  mip21: {
+    hero: {
+      title: "Contracts up to 256 KiB",
+      opcodeValue: "0xAE 0x02 CREATEBIG",
+      opcodeDesc: "CREATE2 with one more argument: the most the deposit may cost in MON.",
+      splitValue: "80 gas + MON",
+      splitDesc: "Per byte of code. The other 120 gas' worth is paid in MON at the base fee and burned.",
+      limitValue: "256 KiB",
+      limitDesc: "Maximum code size, up from 128 KiB. Initcode can be up to 360 KiB.",
+      desc: "MIP-21 is a Draft and is not active on any network. Today the 200 gas per byte code deposit has to fit inside one 30M gas transaction. CREATEBIG pays part of it in MON instead.",
+    },
+    deposit: {
+      title: "Split the deposit",
+      subtitle: "Pick a code size and a base fee. CREATE2 charges the whole deposit as gas. CREATEBIG charges 80 gas per byte and the rest in MON.",
+      size: "Code size",
+      baseFee: "Base fee",
+      depositGas: "Deposit gas",
+      depositMon: "Deposit in MON",
+      overLimit: "Over the 128 KiB limit for CREATE2. Above 150,000 bytes the deposit alone would pass the 30M transaction gas limit.",
+      allGas: "200 gas per byte, all paid as gas.",
+      gasPart: "80 gas per byte, taken from the constructor frame's gas.",
+      monPart: "120 × code size × base fee, burned. Capped by max_deposit_value.",
+      note: "These figures leave out the 32,000 base cost, initcode hashing and calldata. For a 256 KiB contract sent through a minimal factory, the spec works out about 4.28M gas left for the constructor.",
+    },
+    flow: {
+      title: "What CREATEBIG does",
+      subtitle: "It behaves like CREATE2 except for how the deposit is paid.",
+      rows: {
+        s1: {
+          label: "Balance check",
+          text: "The deployer's balance must cover value + max_deposit_value. If it doesn't, CREATEBIG pushes 0 without running the constructor.",
+        },
+        s2: {
+          label: "Escrow",
+          text: "max_deposit_value is deducted before the constructor runs and held by the CREATEBIG frame. The constructor can't spend it.",
+        },
+        s3: {
+          label: "Gas part",
+          text: "When the constructor returns code, 80 gas per byte is charged from the constructor frame's gas.",
+        },
+        s4: {
+          label: "MON part",
+          text: "deposit = 120 × code size × block.basefee. If that is more than max_deposit_value, the deployment fails.",
+        },
+        s5: {
+          label: "Settle",
+          text: "On success the deposit is burned and the rest of the escrow goes back to the deployer. On any failure the whole escrow goes back.",
+        },
+      },
+      note: "Address derivation, nonce, depth limit and static-context rules are those of CREATE2.",
+    },
+    growth: {
+      title: "Why 80 gas and not 0",
+      subtitle: "MON paid as value doesn't count toward block gas, so neither the block gas limit nor the base fee reacts to it.",
+      rows: {
+        current: {
+          label: "Today: 200 gas per byte",
+          text: "A 150M gas block can write about 750 KB of code.",
+        },
+        mip: {
+          label: "MIP-21: 80 gas per byte",
+          text: "About 1.87 MB per block, 2.5 times today.",
+        },
+        full: {
+          label: "All in MON: 0 gas per byte",
+          text: "About 1.01 GiB in one block, 1,450 times today. The spec rejects this design.",
+        },
+        price: {
+          label: "Price per byte",
+          text: "Unchanged. 200 gas at the base fee, whether it is paid as gas or as MON.",
+        },
+      },
+      note: "Figures from the spec, at a 150M block gas limit.",
+    },
+    takeaways: {
+      title: "Who this affects",
+      card1Who: "Contract developers",
+      card1Title: "One contract where three were needed",
+      card1Desc: "Proxy and library splits, the Diamond pattern and SSTORE2-style data contracts are ways to get under the size limit. Up to 256 KiB they would no longer be needed for that.",
+      card2Who: "Solidity users",
+      card2Title: "Compilers can't emit it yet",
+      card2Desc: "The two routes are Yul's verbatim_5i_1o or the factory contract specified in MRC-22.",
+      card3Who: "Tooling",
+      card3Title: "Simulate with a real base fee",
+      card3Desc: "eth_call and eth_estimateGas often run with a base fee of zero, where CREATEBIG charges no deposit. Tracers and indexers also need a frame type for CREATEBIG.",
+      openQuestion: "MIP-21 requires MIP-7 and MIP-20, and MIP-20's constants are not set. Test cases and the reference implementation are marked TODO. Contracts above 256 KiB are out of scope; the spec expects them to need multi-part uploads.",
+    },
+  },
+  mip23: {
+    hero: {
+      title: "Set your own reserve balance",
+      defaultValue: "10 MON",
+      defaultDesc: "The reserve every account has today, and the default if it configures nothing.",
+      rangeValue: "0 to 2²⁵⁶ − 1 wei",
+      rangeDesc: "Any amount is valid. Zero is a real setting.",
+      delayValue: "3 blocks",
+      delayDesc: "A change takes effect K blocks after the block that makes it.",
+      desc: "MIP-23 is a Draft and is not active on any network. It adds three methods to the reserve balance precompile at 0x1001 so an account can choose its own reserve.",
+    },
+    schedule: {
+      title: "A change waits three blocks",
+      subtitle: "An unconfigured account calls setReserveBalance in block 100. Move the block to see what execution applies and what the precompile returns.",
+      newReserve: "New reserve",
+      block: "Block",
+      active: "Active reserve",
+      activeBefore: "The old value still applies. A setter call never changes the threshold in its own block.",
+      activeAfter: "The new value applies from block 103.",
+      queryNote: "(activeReserve, pendingReserve, validFrom). After activation it returns the active value twice and 0.",
+      setAgain: "Call it again here",
+      succeeds: "succeeds",
+      fails: "fails",
+      sameBlock: "Same block: the pending value is replaced and validFrom stays 103.",
+      locked: "An update from an earlier block can't be replaced or cancelled before it activates.",
+      afterActivation: "The earlier update is active, so a new one can be scheduled.",
+      note: "Amounts are in MON for readability; the precompile works in wei. The outputs follow test cases R1 to R7 in the spec.",
+    },
+    methods: {
+      title: "Three new methods",
+      subtitle: "They extend the precompile from MIP-4. Each must be reached with an ordinary CALL.",
+      rows: {
+        getK: {
+          label: "getK() · 100 gas",
+          text: "Returns K, the consensus-execution delay. It is 3.",
+        },
+        get: {
+          label: "getReserveBalance(address) · 25,000 gas",
+          text: "Returns the active reserve, any pending value and the block it activates. Anyone can query any address.",
+        },
+        set: {
+          label: "setReserveBalance(uint256) · 150,000 gas",
+          text: "Schedules a new reserve for the immediate caller. It never picks the account from tx.origin or from calldata.",
+        },
+        context: {
+          label: "STATICCALL, DELEGATECALL, CALLCODE",
+          text: "Fail, and so do calls that send value.",
+        },
+      },
+      note: "The three gas charges are draft values that still need benchmarking.",
+    },
+    consensus: {
+      title: "Reductions apply on time, increases wait longer",
+      subtitle: "Consensus budgets an account's gas from a state K blocks old. These rules stop a pending change from creating budget that isn't protected.",
+      rows: {
+        reduce: {
+          label: "Scheduled reduction",
+          text: "The remaining budget is capped at the lower value from the block where it activates.",
+        },
+        increase: {
+          label: "Scheduled increase",
+          text: "Does not top up the budget by itself. It counts once consensus uses a snapshot at or after activation, ordinarily 2K blocks after the call.",
+        },
+        execution: {
+          label: "Execution check",
+          text: "The protected amount is the smaller of the balance before the transaction and the active reserve. The end-of-transaction check is otherwise unchanged.",
+        },
+        contracts: {
+          label: "Ordinary contracts",
+          text: "Can record a configuration, but stay exempt from the reserve restriction.",
+        },
+      },
+      note: "From the spec's test cases: Bob's reserve drops from 100 to 10 MON at block 103. A 30 MON fee in block 102 is accepted. A 20 MON fee in block 103 is not.",
+    },
+    takeaways: {
+      title: "Who this affects",
+      card1Who: "Sponsored and delegated accounts",
+      card1Title: "A zero reserve",
+      card1Desc: "An account that only operates through sponsorship can set 0 and move its whole balance. A delegated account at zero generally can't pay for its own transaction to raise the reserve again.",
+      card2Who: "High-volume senders",
+      card2Title: "A larger reserve",
+      card2Desc: "The reserve caps the gas fees of transactions that consensus has accepted and execution hasn't reached. A sender with many in flight can raise it.",
+      card3Who: "Wallets",
+      card3Title: "Authenticate configuration calls",
+      card3Desc: "The precompile trusts the immediate caller. A delegated wallet that lets any module call it can have its reserve set to 0 or very high. Changing delegation doesn't reset the record.",
+      openQuestion: "The three gas charges need benchmarking and the activation fork is specified separately. The spec also notes that the reserve check now reads one more storage page, so the account-warming cost or CALL prices may need to change.",
+    },
+  },
+  mip24: {
+    hero: {
+      title: "A post-quantum signature check",
+      addressValue: "0x1002",
+      addressDesc: "The precompile address, after staking (0x1000) and reserve balance (0x1001).",
+      sizeValue: "7,856 bytes",
+      sizeDesc: "One signature. The public key is 32 bytes.",
+      gasValue: "36,000 gas",
+      gasDesc: "The base cost, 6 times ECRECOVER on Monad.",
+      desc: "MIP-24 is a Draft and is not active on any network. It adds a precompile that verifies SLH-DSA-SHA2-128s signatures as FIPS 205 specifies them. It is meant for recovery and key rotation keys.",
+    },
+    gas: {
+      title: "What a verification costs",
+      subtitle: "Gas depends only on the input length: 36,000 plus 12 per 32-byte word of message.",
+      message: "Message length",
+      input: "Input length",
+      cost: "Gas",
+      costNote: "Charged in full before any verification work.",
+      base: "Base",
+      baseNote: "An input shorter than 7,888 bytes costs exactly this and returns 0.",
+      case: "Case",
+      withPrecompile: "Precompile",
+      withoutPrecompile: "Contract code",
+      ratio: "Ratio",
+      cases: {
+        avg: "Average, excluding calldata",
+        worst: "Worst case, excluding calldata",
+        avgCalldata: "Average, including calldata",
+        worstCalldata: "Worst case, including calldata",
+      },
+      note: "The comparison is from the spec. Contract code makes about 2,123 hash calls on average and up to 3,823, each costing at least 208 gas through the SHA-256 precompile.",
+    },
+    io: {
+      title: "Input and output",
+      subtitle: "One byte string, with no header and no length fields.",
+      rows: {
+        pubkey: {
+          label: "pubkey · 32 bytes",
+          text: "PK.seed followed by PK.root.",
+        },
+        signature: {
+          label: "signature · 7,856 bytes",
+          text: "R, then SIG_FORS, then SIG_HT, in the FIPS 205 encoding.",
+        },
+        message: {
+          label: "message · the rest",
+          text: "Any length, including zero. There is no pre-hash and the context string is always empty.",
+        },
+        output: {
+          label: "output · 32 bytes",
+          text: "1 for a valid signature, 0 otherwise. The precompile never reverts.",
+        },
+        absent: {
+          label: "Missing precompile",
+          text: "Before activation the address returns empty data. A result that isn't 32 bytes long means the precompile isn't there.",
+        },
+      },
+      note: "It can be called with CALL, STATICCALL, DELEGATECALL or CALLCODE, and its address is warm at the start of every transaction.",
+    },
+    why: {
+      title: "Why this scheme",
+      subtitle: "FIPS 205 defines twelve parameter sets. MIP-24 adopts one.",
+      rows: {
+        hash: {
+          label: "Hash-based",
+          text: "Its security rests on SHA-256, with no number-theoretic or lattice assumption.",
+        },
+        small: {
+          label: "The small variant",
+          text: "7,856-byte signatures, against 17,088 for the fast variant. Signing is slow, which doesn't matter for a key that signs rarely.",
+        },
+        sha2: {
+          label: "SHA2, not SHAKE",
+          text: "Every surveyed validator CPU accelerates SHA-256. A SHAKE variant would be priced at 132,000 gas against 36,000.",
+        },
+        unmodified: {
+          label: "FIPS 205 unmodified",
+          text: "Hardware security modules and key management services sign only as the standard specifies. Variants that swap in KECCAK256 change the standardized scheme.",
+        },
+      },
+      note: "The gas price comes from measurements on one Zen 4 machine and an estimate for Zen 5.",
+    },
+    takeaways: {
+      title: "Who this affects",
+      card1Who: "Wallet and account teams",
+      card1Title: "A recovery key on a different assumption",
+      card1Desc: "An account that signs routine transactions with a lattice key can register an SLH-DSA key for recovery and rotation, so a break of the lattice assumption doesn't cost it the account.",
+      card2Who: "Contract developers",
+      card2Title: "Put replay protection in the message",
+      card2Desc: "The precompile checks the bytes it is given under the empty context. Chain, contract and nonce have to be part of the message. Signature bytes should not be used as a unique identifier.",
+      card3Who: "Everyone else",
+      card3Title: "It doesn't make accounts quantum-resistant",
+      card3Desc: "An account stays controlled by its secp256k1 key until the protocol or the account's own code removes that key's authority. MIP-24 doesn't address that.",
+      openQuestion: "The gas constants rest on one Zen 4 measurement and a Zen 5 estimate. Also open: whether to add smaller parameter sets once they are standardized, whether a lattice verifier should activate in the same upgrade, and how a future transaction type would use this verifier.",
+    },
+  },
   footer: {
     readSpec: "Read the spec",
     about: "About",
@@ -1541,6 +1986,11 @@ const en = {
       "MIP-16 is in Review. No Monad client release serves these methods: rpc.monad.xyz and testnet-rpc.monad.xyz answer -32601. Verified against the specification, the official release notes and the public RPC on November 29, 2026.",
     mip18Note:
       "MIP-18 is in Review and is not active on any network. It needs MIP-7, which is also in Review. Verified against the specification and the official release notes on November 29, 2026.",
+    mip19Note: "MIP-19 is a Draft and is not active on any network. Opcode 0xA7 still halts on mainnet and testnet. Verified against the specification and the public RPC on November 29, 2026.",
+    mip20Note: "MIP-20 is a Draft and is not active on any network. Its gas constants are not set. Verified against the specification and the official release notes on November 29, 2026.",
+    mip21Note: "MIP-21 is a Draft and is not active on any network. The sequence 0xAE 0x02 still halts on mainnet and testnet. Verified against the specification and the public RPC on November 29, 2026.",
+    mip23Note: "MIP-23 is a Draft and is not active on any network. The reserve balance precompile answers getK() with \"method not supported\" on mainnet and testnet. Verified against the specification and the public RPC on November 29, 2026.",
+    mip24Note: "MIP-24 is a Draft and is not active on any network. Address 0x1002 returns empty data on mainnet and testnet. Verified against the specification and the public RPC on November 29, 2026.",
   },
   specDisclaimer: {
     prefix: "The information on this page should not be quoted. Please refer to ",

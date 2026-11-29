@@ -21,6 +21,11 @@ import { GET as mip11MarkdownRoute } from "@/app/mip-11.md/route";
 import { GET as mip15MarkdownRoute } from "@/app/mip-15.md/route";
 import { GET as mip16MarkdownRoute } from "@/app/mip-16.md/route";
 import { GET as mip18MarkdownRoute } from "@/app/mip-18.md/route";
+import { GET as mip19MarkdownRoute } from "@/app/mip-19.md/route";
+import { GET as mip20MarkdownRoute } from "@/app/mip-20.md/route";
+import { GET as mip21MarkdownRoute } from "@/app/mip-21.md/route";
+import { GET as mip23MarkdownRoute } from "@/app/mip-23.md/route";
+import { GET as mip24MarkdownRoute } from "@/app/mip-24.md/route";
 import {
   buildHomeMarkdown,
   buildLlmsTxt,
@@ -160,6 +165,25 @@ describe(".md route handlers", () => {
     expect(body).toContain("`cursorBlock + 1` in `asc`");
     expect(body).toContain("-32005");
     expect(body).toContain("fb172f8b85f85156c463f2496b056fc030c6b16c");
+  });
+
+  it("the five Draft routes serve status, the pinned spec and one defining fact each", async () => {
+    const cases: [() => Promise<Response>, number, string][] = [
+      [mip19MarkdownRoute, 19, "only in a transaction it sent or with an active reserve of 0"],
+      [mip20MarkdownRoute, 20, "G_code = CODE_LOAD_BASE_COST + CODE_LOAD_WORD_COST * ceil(|C| / 32)"],
+      [mip21MarkdownRoute, 21, "deposit = 120 * |R| * block.basefee"],
+      [mip23MarkdownRoute, 23, "returns `(10, 100, 103)`"],
+      [mip24MarkdownRoute, 24, "gas = 36000 + 12 * ceil(max(0, L - 7888) / 32)"],
+    ];
+    for (const [route, number, fact] of cases) {
+      const body = await (await route()).text();
+      expect(body, `mip-${number}`).toContain("**Proposal status:** Draft");
+      expect(body, `mip-${number}`).toContain("Not activated on any network");
+      expect(body, `mip-${number}`).toContain(
+        `fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-${number}.md`,
+      );
+      expect(body, `mip-${number}`).toContain(fact);
+    }
   });
 
   it("mip-18.md serves status, both selectors, and the authorization warning", async () => {

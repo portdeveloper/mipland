@@ -44,6 +44,26 @@ const SPEC_URLS: Record<string, { url: string; mip: string }> = {
     url: "https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-18.md",
     mip: "MIP-18",
   },
+  "/mip-19": {
+    url: "https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-19.md",
+    mip: "MIP-19",
+  },
+  "/mip-20": {
+    url: "https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-20.md",
+    mip: "MIP-20",
+  },
+  "/mip-21": {
+    url: "https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-21.md",
+    mip: "MIP-21",
+  },
+  "/mip-23": {
+    url: "https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-23.md",
+    mip: "MIP-23",
+  },
+  "/mip-24": {
+    url: "https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-24.md",
+    mip: "MIP-24",
+  },
 };
 
 export default function SpecDisclaimer() {

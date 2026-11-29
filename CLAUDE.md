@@ -36,7 +36,7 @@ src/app/admin/chat/page.tsx ──► Server Action ──► Vercel REST API �
   `_overview.md`); authored/edited in this repo. Each file's spec revision is
   tracked in `upstream-sources.json` and checked daily against
   `monad-crypto/MIPs` (see `docs/mip-upstream-review.md`).
-- **Corpus scale:** small (about 4.5k tokens in October 2026) — stuff everything
+- **Corpus scale:** about 84k characters in November 2026, roughly 21k tokens at 4 characters per token (an estimate, not a tokenizer count) — stuff everything
   into the system prompt each request. No RAG. Re-evaluate past ~30k tokens.
 - **Model gateway:** SiloRail, not Vercel AI Gateway. The route signs an x402
   payment per call from `SILORAIL_WALLET_KEY` (USDC on the SiloRail network).

@@ -60,6 +60,36 @@
       "path": "MIPs/MIP-18.md",
       "reviewedCommit": "fb172f8b85f85156c463f2496b056fc030c6b16c",
       "reviewedBlobSha": "3fa9df911910f4359ea0aec85a28972b13eab3b2"
+    },
+    {
+      "slug": "mip-19",
+      "path": "MIPs/MIP-19.md",
+      "reviewedCommit": "fb172f8b85f85156c463f2496b056fc030c6b16c",
+      "reviewedBlobSha": "44b1b3a8edd3ac4c21e56e53fdb764f7052fe367"
+    },
+    {
+      "slug": "mip-20",
+      "path": "MIPs/MIP-20.md",
+      "reviewedCommit": "fb172f8b85f85156c463f2496b056fc030c6b16c",
+      "reviewedBlobSha": "d840971782cb2070aff0d8011c19f9811aa54424"
+    },
+    {
+      "slug": "mip-21",
+      "path": "MIPs/MIP-21.md",
+      "reviewedCommit": "fb172f8b85f85156c463f2496b056fc030c6b16c",
+      "reviewedBlobSha": "8843a55020f30e2094a355e37f744c9db9a7aaa9"
+    },
+    {
+      "slug": "mip-23",
+      "path": "MIPs/MIP-23.md",
+      "reviewedCommit": "fb172f8b85f85156c463f2496b056fc030c6b16c",
+      "reviewedBlobSha": "7a9c4b7ac230118c81cdd25feef509fb7ee3a506"
+    },
+    {
+      "slug": "mip-24",
+      "path": "MIPs/MIP-24.md",
+      "reviewedCommit": "fb172f8b85f85156c463f2496b056fc030c6b16c",
+      "reviewedBlobSha": "21a314e8480a823f19ca8220717bb497592342a2"
     }
   ]
 }

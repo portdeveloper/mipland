@@ -71,6 +71,36 @@ const FOOTER_DATA: Record<string, {
     specLabel: "MIP-18 on GitHub",
     noteKey: "footer.mip18Note",
   },
+  "/mip-19": {
+    specUrl:
+      "https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-19.md",
+    specLabel: "MIP-19 on GitHub",
+    noteKey: "footer.mip19Note",
+  },
+  "/mip-20": {
+    specUrl:
+      "https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-20.md",
+    specLabel: "MIP-20 on GitHub",
+    noteKey: "footer.mip20Note",
+  },
+  "/mip-21": {
+    specUrl:
+      "https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-21.md",
+    specLabel: "MIP-21 on GitHub",
+    noteKey: "footer.mip21Note",
+  },
+  "/mip-23": {
+    specUrl:
+      "https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-23.md",
+    specLabel: "MIP-23 on GitHub",
+    noteKey: "footer.mip23Note",
+  },
+  "/mip-24": {
+    specUrl:
+      "https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-24.md",
+    specLabel: "MIP-24 on GitHub",
+    noteKey: "footer.mip24Note",
+  },
 };
 
 export default function FooterSection() {

@@ -48,6 +48,25 @@ notes, and a path to activation.
   network. Adds `CALLSTACKDEPTH` (`0xAE 0x00`) and `CALLERN` (`0xAE 0x01`)
   under MIP-7's extension prefix, 2 gas each; see `mip-18.md`.
 
+- **MIP-19: Reserve Balance-Compatible SETCODEFROM Opcode.** Draft, not active
+  on any network. Adopts EIP-8298's `SETCODEFROM` (`0xA7`) so an EOA can move
+  to regular contract code, and keeps a migrated account under the reserve
+  balance check for 3 blocks; see `mip-19.md`.
+- **MIP-20: Linear Code-Loading Costs.** Draft, not active on any network.
+  Replaces the flat 10,100 gas cold contract access with a charge that grows
+  with code size. The new constants are TBD; see `mip-20.md`.
+- **MIP-21: Large Contract Deployment Opcode.** Draft, not active on any
+  network. Adds `CREATEBIG` (`0xAE 0x02`) for contracts up to 256 KiB, paying
+  80 gas per byte and the rest of the code deposit in MON; see `mip-21.md`.
+- **MIP-23: Account-configurable Reserve Balance.** Draft, not active on any
+  network. Lets an account set its own reserve through the precompile at
+  `0x1001`, effective 3 blocks later. The default stays 10 MON; see
+  `mip-23.md`.
+- **MIP-24: SLH-DSA Verification Precompile.** Draft, not active on any
+  network. Adds a precompile at `0x1002` that verifies FIPS 205
+  SLH-DSA-SHA2-128s signatures for 36,000 gas plus 12 per message word; see
+  `mip-24.md`.
+
 ## Final proposals without an explainer page
 
 These are short enough that mipland.com has no page for them. Facts below were

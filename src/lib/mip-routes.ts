@@ -17,6 +17,11 @@ export const MARKDOWN_MIP_SLUGS = [
   "mip-15",
   "mip-16",
   "mip-18",
+  "mip-19",
+  "mip-20",
+  "mip-21",
+  "mip-23",
+  "mip-24",
 ] as const;
 
 export type MipSlug = (typeof MARKDOWN_MIP_SLUGS)[number];

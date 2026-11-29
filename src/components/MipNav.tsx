@@ -16,6 +16,11 @@ const TABS = [
   { name: "MIP-15", href: "/mip-15", ready: true },
   { name: "MIP-16", href: "/mip-16", ready: true },
   { name: "MIP-18", href: "/mip-18", ready: true },
+  { name: "MIP-19", href: "/mip-19", ready: true },
+  { name: "MIP-20", href: "/mip-20", ready: true },
+  { name: "MIP-21", href: "/mip-21", ready: true },
+  { name: "MIP-23", href: "/mip-23", ready: true },
+  { name: "MIP-24", href: "/mip-24", ready: true },
 ];
 
 export default function MipNav() {

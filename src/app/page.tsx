@@ -9,7 +9,7 @@ export const revalidate = 86400;
 export const metadata: Metadata = {
   title: "Monad Improvement Proposals (MIPs), Explained | MIP Land",
   description:
-    "Explore interactive, plain-language explainers for Monad Improvement Proposals, including MIP-3, MIP-4, MIP-7, MIP-8, MIP-10, MIP-11, MIP-12, MIP-15, MIP-16, and MIP-18.",
+    "Explore interactive, plain-language explainers for Monad Improvement Proposals, including MIP-3, MIP-4, MIP-7, MIP-8, MIP-10, MIP-11, MIP-12, MIP-15, MIP-16, MIP-18, MIP-19, MIP-20, MIP-21, MIP-23, and MIP-24.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Monad Improvement Proposals (MIPs), Explained | MIP Land",
@@ -58,6 +58,11 @@ const structuredData = {
           ["MIP-15: Glamsterdam EIP Activation", "/mip-15"],
           ["MIP-16: JSON-RPC Query Methods", "/mip-16"],
           ["MIP-18: Call Stack Introspection Opcodes", "/mip-18"],
+          ["MIP-19: Reserve Balance-Compatible SETCODEFROM Opcode", "/mip-19"],
+          ["MIP-20: Linear Code-Loading Costs", "/mip-20"],
+          ["MIP-21: Large Contract Deployment Opcode", "/mip-21"],
+          ["MIP-23: Account-configurable Reserve Balance", "/mip-23"],
+          ["MIP-24: SLH-DSA Verification Precompile", "/mip-24"],
         ].map(([name, path], index) => ({
           "@type": "ListItem",
           position: index + 1,
