@@ -5,11 +5,12 @@ import {
   compareTraceAddress,
   continuesChain,
   findRecoveryPoint,
+  isTransfer,
   nextFromBlock,
   paginate,
   runQuery,
 } from "@/components/mip16/query";
-import { SAMPLE, SAMPLE_FILTERS } from "@/components/mip16/sample";
+import { RELATION_FIELDS, SAMPLE, SAMPLE_FIELDS, SAMPLE_FILTERS } from "@/components/mip16/sample";
 import { COUNTS, FIRST_BLOCK, LAST_BLOCK } from "@/components/mip16/PagingSection";
 import { chainFor, RETAINED } from "@/components/mip16/ReorgSection";
 
@@ -100,12 +101,47 @@ describe("MIP-16 normalized relations", () => {
     expect(out.result.primary.every((t) => "value" in t && t.value > 0)).toBe(true);
     expect(out.result.primary).toHaveLength(4);
   });
+
+  it("does not count DELEGATECALL or CALLCODE frames as transfers", () => {
+    expect(isTransfer({ type: "CALL", value: 1 })).toBe(true);
+    expect(isTransfer({ type: "CREATE", value: 1 })).toBe(true);
+    expect(isTransfer({ type: "CALL", value: 0 })).toBe(false);
+    expect(isTransfer({ type: "DELEGATECALL", value: 1 })).toBe(false);
+    expect(isTransfer({ type: "CALLCODE", value: 1 })).toBe(false);
+    // The sample chain has a value-bearing DELEGATECALL frame; it stays a trace only.
+    const traces = runQuery(SAMPLE, "traces", (r) => r.type === "DELEGATECALL" && (r.value ?? 0) > 0, [], "asc");
+    const transfers = runQuery(SAMPLE, "transfers", (r) => r.type === "DELEGATECALL", [], "asc");
+    if (!traces.ok || !transfers.ok) throw new Error("delegatecall");
+    expect(traces.result.primary).toHaveLength(1);
+    expect(transfers.result.primary).toHaveLength(0);
+  });
+
+  it("selects the spec's join keys on both sides of each relation", () => {
+    for (const method of ["logs", "traces", "transfers"] as const) {
+      expect(SAMPLE_FIELDS[method]).toEqual(expect.arrayContaining(["blockNumber", "transactionIndex"]));
+    }
+    expect(SAMPLE_FIELDS.transactions).toContain("blockNumber");
+    expect(RELATION_FIELDS.transactions).toEqual(expect.arrayContaining(["blockNumber", "transactionIndex"]));
+    expect(RELATION_FIELDS.blocks).toContain("number");
+    for (const log of SAMPLE.logs) {
+      const tx = SAMPLE.transactions.find((t) => t.hash === log.transactionHash)!;
+      expect([log.blockNumber, log.transactionIndex]).toEqual([tx.blockNumber, tx.transactionIndex]);
+    }
+  });
 });
 
 describe("MIP-16 reorg handling", () => {
   it("matches parent hash to the last cursor unless a reorg happened", () => {
     expect(continuesChain(chainFor(false)[4], chainFor(false)[5])).toBe(true);
     expect(continuesChain(chainFor(false)[4], chainFor(true)[5])).toBe(false);
+  });
+
+  it("retains only page cursors, with one at the finalized block", () => {
+    expect([...RETAINED.keys()]).toEqual([100, 102, 104]);
+  });
+
+  it("returns null when no retained reference matches", () => {
+    expect(findRecoveryPoint([...chainFor(true)].reverse(), new Map([[104, "0x5e"]]))).toBeNull();
   });
 
   it("finds the newest stored block that is still canonical", () => {
@@ -118,7 +154,7 @@ describe("MIP-16 copy", () => {
   it("states Review status and that no Monad release serves it", () => {
     expect(en.mip16.hero.desc).toContain("MIP-16 is in Review");
     expect(en.mip16.hero.desc).toContain("-32601");
-    expect(en.footer.mip16Note).toContain("October 13, 2026");
+    expect(en.footer.mip16Note).toContain("November 29, 2026");
     expect(en.mip16.takeaways.openQuestion).toContain("#89");
   });
 });

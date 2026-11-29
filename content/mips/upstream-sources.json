@@ -52,8 +52,8 @@
     {
       "slug": "mip-16",
       "path": "MIPs/MIP-16.md",
-      "reviewedCommit": "5abe8ccd319828dfc999877f14af93012ee75f6f",
-      "reviewedBlobSha": "4102bbde14a49e8b456b173e43f83940b5de9c4a"
+      "reviewedCommit": "fb172f8b85f85156c463f2496b056fc030c6b16c",
+      "reviewedBlobSha": "5ab11239d9d1ee8cc382b32e3988e5d64447515e"
     },
     {
       "slug": "mip-18",

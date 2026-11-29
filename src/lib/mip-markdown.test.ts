@@ -159,7 +159,7 @@ describe(".md route handlers", () => {
     expect(body).toContain("**Proposal status:** Review");
     expect(body).toContain("`cursorBlock + 1` in `asc`");
     expect(body).toContain("-32005");
-    expect(body).toContain("5abe8ccd319828dfc999877f14af93012ee75f6f");
+    expect(body).toContain("fb172f8b85f85156c463f2496b056fc030c6b16c");
   });
 
   it("mip-18.md serves status, both selectors, and the authorization warning", async () => {

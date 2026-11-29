@@ -16,14 +16,14 @@ export const SAMPLE: Dataset = {
     { hash: "0xc2", blockNumber: 103, transactionIndex: 1, from: "dave", to: "vault", selector: "deposit" },
   ],
   logs: [
-    { blockNumber: 101, logIndex: 0, transactionHash: "0xa1", address: "usdc", event: "Transfer" },
-    { blockNumber: 101, logIndex: 1, transactionHash: "0xa1", address: "pool", event: "Swap" },
-    { blockNumber: 101, logIndex: 2, transactionHash: "0xa1", address: "usdc", event: "Transfer" },
-    { blockNumber: 101, logIndex: 3, transactionHash: "0xa2", address: "usdc", event: "Transfer" },
-    { blockNumber: 102, logIndex: 0, transactionHash: "0xb1", address: "usdc", event: "Transfer" },
-    { blockNumber: 103, logIndex: 0, transactionHash: "0xc1", address: "usdc", event: "Transfer" },
-    { blockNumber: 103, logIndex: 1, transactionHash: "0xc1", address: "pool", event: "Swap" },
-    { blockNumber: 103, logIndex: 2, transactionHash: "0xc2", address: "vault", event: "Deposit" },
+    { blockNumber: 101, logIndex: 0, transactionHash: "0xa1", transactionIndex: 0, address: "usdc", event: "Transfer" },
+    { blockNumber: 101, logIndex: 1, transactionHash: "0xa1", transactionIndex: 0, address: "pool", event: "Swap" },
+    { blockNumber: 101, logIndex: 2, transactionHash: "0xa1", transactionIndex: 0, address: "usdc", event: "Transfer" },
+    { blockNumber: 101, logIndex: 3, transactionHash: "0xa2", transactionIndex: 1, address: "usdc", event: "Transfer" },
+    { blockNumber: 102, logIndex: 0, transactionHash: "0xb1", transactionIndex: 0, address: "usdc", event: "Transfer" },
+    { blockNumber: 103, logIndex: 0, transactionHash: "0xc1", transactionIndex: 0, address: "usdc", event: "Transfer" },
+    { blockNumber: 103, logIndex: 1, transactionHash: "0xc1", transactionIndex: 0, address: "pool", event: "Swap" },
+    { blockNumber: 103, logIndex: 2, transactionHash: "0xc2", transactionIndex: 1, address: "vault", event: "Deposit" },
   ],
   traces: [
     { blockNumber: 101, transactionHash: "0xa1", transactionIndex: 0, traceAddress: [], type: "CALL", from: "alice", to: "router", value: 0 },
@@ -36,6 +36,8 @@ export const SAMPLE: Dataset = {
     { blockNumber: 103, transactionHash: "0xc1", transactionIndex: 0, traceAddress: [0], type: "CALL", from: "router", to: "pool", value: 2 },
     { blockNumber: 103, transactionHash: "0xc1", transactionIndex: 0, traceAddress: [0, 0], type: "STATICCALL", from: "pool", to: "oracle", value: 0 },
     { blockNumber: 103, transactionHash: "0xc2", transactionIndex: 1, traceAddress: [], type: "CALL", from: "dave", to: "vault", value: 10 },
+    // A DELEGATECALL frame moves no value even when its value field is non-zero, so it is not a transfer.
+    { blockNumber: 103, transactionHash: "0xc2", transactionIndex: 1, traceAddress: [0], type: "DELEGATECALL", from: "vault", to: "vaultImpl", value: 10 },
   ],
 };
 
@@ -57,16 +59,20 @@ export const SAMPLE_FILTER_JSON: Record<Method, Record<string, unknown>> = {
   transfers: { from: "router" },
 };
 
-/** Primary fields each demo selects. Join keys are always included. */
+/**
+ * Primary fields each demo selects. The join keys the spec recommends
+ * (block number, plus transaction index for a transaction join) are always
+ * included.
+ */
 export const SAMPLE_FIELDS: Record<Method, string[]> = {
   blocks: ["number", "hash", "miner"],
-  transactions: ["hash", "blockNumber", "from", "to"],
-  logs: ["blockNumber", "logIndex", "transactionHash", "address"],
-  traces: ["blockNumber", "transactionHash", "traceAddress", "from", "to"],
-  transfers: ["blockNumber", "transactionHash", "traceAddress", "from", "to", "value"],
+  transactions: ["blockNumber", "transactionIndex", "from", "to"],
+  logs: ["blockNumber", "transactionIndex", "logIndex", "address"],
+  traces: ["blockNumber", "transactionIndex", "traceAddress", "type", "from", "to"],
+  transfers: ["blockNumber", "transactionIndex", "traceAddress", "from", "to", "value"],
 };
 
 export const RELATION_FIELDS = {
-  transactions: ["hash", "input"],
+  transactions: ["blockNumber", "transactionIndex", "input"],
   blocks: ["number", "timestamp"],
 } as const;

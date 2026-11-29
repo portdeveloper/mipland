@@ -91,6 +91,7 @@ export interface Tx {
 
 export interface Log {
   blockNumber: number;
+  transactionIndex: number;
   logIndex: number;
   transactionHash: string;
   address: string;
@@ -102,7 +103,7 @@ export interface Trace {
   transactionHash: string;
   transactionIndex: number;
   traceAddress: number[];
-  type: "CALL" | "DELEGATECALL" | "STATICCALL" | "CREATE";
+  type: "CALL" | "CALLCODE" | "DELEGATECALL" | "STATICCALL" | "CREATE";
   from: string;
   to: string;
   value: number;
@@ -126,6 +127,15 @@ export const RELATIONS: Record<Method, Relation[]> = {
   traces: ["transactions", "blocks"],
   transfers: ["transactions", "blocks"],
 };
+
+/**
+ * A transfer is a call frame with value above zero whose type is not
+ * DELEGATECALL or CALLCODE: those two run code in the caller's context and
+ * move no value.
+ */
+export function isTransfer(trace: Pick<Trace, "type" | "value">): boolean {
+  return trace.value > 0 && trace.type !== "DELEGATECALL" && trace.type !== "CALLCODE";
+}
 
 /** Element-wise, with a prefix sorting before the longer path. */
 export function compareTraceAddress(a: number[], b: number[]): number {
@@ -151,7 +161,7 @@ function primaryRows(data: Dataset, method: Method): Row[] {
       return [...data.logs].sort((a, b) => a.blockNumber - b.blockNumber || a.logIndex - b.logIndex);
     case "traces":
     case "transfers": {
-      const rows = method === "transfers" ? data.traces.filter((t) => t.value > 0) : data.traces;
+      const rows = method === "transfers" ? data.traces.filter(isTransfer) : data.traces;
       return [...rows].sort(
         (a, b) =>
           a.blockNumber - b.blockNumber ||
@@ -225,7 +235,8 @@ export function continuesChain(previousCursor: BlockRef, nextFrom: BlockRef): bo
 
 /**
  * Walks a desc `eth_queryBlocks` result newest to oldest and returns the
- * first block whose hash matches what the client stored at that height.
+ * first block whose hash matches a reference the client retained at that
+ * height. Null means no retained reference matched, so the client restarts.
  */
 export function findRecoveryPoint(
   canonicalDesc: Pick<BlockRef, "number" | "hash">[],

@@ -26,6 +26,10 @@ the manifest held a June 15, 2026 snapshot (`d2fe408`) that was never moved
 after the October 4 content corrections, so the daily check kept failing.
 Bump the baseline in the same change that reviews the content.
 
+MIP-16 was re-reviewed against
+`fb172f8b85f85156c463f2496b056fc030c6b16c` on November 29, 2026, after it
+moved to Review. MIP-10 is still at `5abe8ccd319828dfc999877f14af93012ee75f6f`.
+
 ## Record a reviewed baseline
 
 1. Follow the report's source links and review the change against the HTML

@@ -242,6 +242,9 @@ export default function BuilderSection() {
         <p className="text-sm text-text-secondary text-center mt-6 max-w-2xl mx-auto leading-relaxed">
           {t("mip16.builder.normalizedNote")}
         </p>
+        <p className="text-sm text-text-secondary text-center mt-3 max-w-2xl mx-auto leading-relaxed">
+          {t("mip16.builder.fieldsNote")}
+        </p>
         <p className="font-mono text-[11px] text-text-tertiary text-center mt-3 max-w-2xl mx-auto">
           {t("mip16.builder.sampleNote")}
         </p>

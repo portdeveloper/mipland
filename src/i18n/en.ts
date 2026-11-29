@@ -1283,7 +1283,9 @@ const en = {
       sampleNote:
         "Addresses and the Transfer topic are shown as names, and the calldata is shortened. The cursor fields (fromBlock, toBlock, cursorBlock) are left out here; the next section covers them.",
       normalizedNote:
-        "Related objects come back in their own arrays, each one once, and only if a primary object in the response points to it. Join them on blockNumber and transactionHash, so select those fields on both sides.",
+        "Related objects come back in their own arrays, each one once, and only if a primary object in the response points to it. The spec recommends joining on block number and transaction index, so select those fields on both sides.",
+      fieldsNote:
+        "A fields value is a list of field names or the string \"all\". Leave fields out and the response has every field of the primary objects and no joins. Unknown keys, empty lists and null filter values are rejected with -32602.",
       filters: {
         blocks: 'miner: "validatorA"',
         transactions: 'to: "usdc"',
@@ -1294,11 +1296,11 @@ const en = {
       notes: {
         blocks: "Blocks can be filtered by miner. That's the only filter.",
         transactions: "Transactions can be filtered by from, to and the 4-byte selector.",
-        logs: "Logs use the same address and positional topics filter as eth_getLogs.",
+        logs: "Logs are filtered by address and by positional topics, matched the way eth_getLogs matches them. A null entry accepts any topic at that position.",
         traces:
-          "This filter also catches the internal call from pool to usdc in block 101. eth_getLogs can't see internal calls, and today there's no standard trace range query.",
+          "This filter also catches the internal call from pool to usdc in block 101. eth_getLogs can't see internal calls, and today there's no standard trace range query. Frames whose state changes were reverted are left out unless the filter sets includeReverted to true.",
         transfers:
-          "A transfer is any call frame with value above 0. Both matches here are internal calls made by the router.",
+          "A transfer is any call frame with value above 0, except DELEGATECALL and CALLCODE frames, which move no value. Both matches here are internal calls made by the router.",
       },
     },
     paging: {
@@ -1336,11 +1338,11 @@ const en = {
       subtitle:
         "Every response carries fromBlock, toBlock and cursorBlock as number, hash and parent hash. A client paging toward the tip compares them.",
       steps: {
-        page1: "Page 1",
-        page2: "Page 2",
+        page1: "Earlier pages",
+        page2: "Next page",
         recover: "Recover",
       },
-      reorgToggle: "Reorg replaces blocks 103 and 104 before page 2",
+      reorgToggle: "Reorg replaces blocks 103 and 104 before the next page",
       stored: "Stored by the client",
       canonical: "Chain (hash, parent)",
       finalized: "finalized",
@@ -1350,18 +1352,18 @@ const en = {
       match: "match",
       mismatch: "mismatch",
       page1Desc:
-        "Page 1 covers blocks 100 to 104. The client stores the number and hash of every block it processes from the finalized block onward.",
+        "Three pages so far ended at blocks 100, 102 and 104. The client keeps the number and hash of each page's cursorBlock, with at least one at or below the finalized block.",
       page2Ok:
-        "Page 2's fromBlock (105) has a parentHash equal to page 1's cursorBlock hash. The chain is unchanged, so the client appends page 2.",
+        "The next page's fromBlock (105) has a parentHash equal to the last cursorBlock hash. The chain is unchanged, so the client appends the page.",
       page2Bad:
-        "Page 2's fromBlock (105) has a parentHash that doesn't equal page 1's cursorBlock hash. Some stored block was replaced. The client stops appending.",
+        "The next page's fromBlock (105) has a parentHash that doesn't equal the last cursorBlock hash. Block 104 or one of its ancestors was replaced. The client stops appending.",
       recoverDesc:
-        "The client calls eth_queryBlocks with order desc, fromBlock \"latest\", toBlock set to its oldest stored block, and fields number and hash. Walking newest to oldest, the first stored hash that still matches is the recovery point.",
+        "The client calls eth_queryBlocks with order desc, fromBlock \"latest\", toBlock set to its oldest stored block, and fields number and hash. Walking newest to oldest, the first block whose hash matches a stored reference at the same number is the recovery point.",
       recoveryPoint: "Recovery point",
       discard: "Discard stored data above block {n} and resume paging from block {m}.",
       noRecover: "No reorg, so there is nothing to recover.",
       finalNote:
-        "A finalized block can't be replaced, so storing references back to it means one always matches. Within one response, every object comes from the same chain.",
+        "A finalized block can't be replaced, so a stored reference at or below it always matches. A client with no such reference discards everything and starts over. Within one response, every object comes from the same chain.",
     },
     errors: {
       title: "Which error, when",
@@ -1371,7 +1373,7 @@ const en = {
         e32004:
           "The node knows the method but isn't set up to serve it. A node that doesn't index traces returns this for eth_queryTraces and eth_queryTransfers.",
         e32602:
-          "Malformed request: an unknown fields key, a bad filter, an unsupported relation, a target of 0x0, or a range that runs the wrong way for the order.",
+          "Malformed request: an unknown key in the request, the filter or fields, a null or empty filter value, an unsupported relation or field name, a target of 0x0, or a range that runs the wrong way for the order.",
         e32001:
           "Part of the range is outside what this node holds for this method: pruned, never indexed, or not produced yet. The node must fail instead of returning part of the range.",
         e32005: "The server's budget ran out before it finished fromBlock.",
@@ -1399,9 +1401,9 @@ const en = {
       card3Who: "App developers",
       card3Title: "Nothing changes until a node serves them",
       card3Desc:
-        "These are five new methods in the eth_ namespace. No existing method changes, and the spec describes nothing Monad-specific, so other EVM chains could adopt them.",
+        "These are five new methods in the eth_ namespace. No existing method changes. The spec says nothing in the interface is specific to Monad, so other EVM chains could adopt it. A Monad appendix lists the exact response fields.",
       openQuestion:
-        "MIP-16 moved to Review on November 19, 2026 (monad-crypto/MIPs #89). That change also altered some details: \"all\" instead of true to select every field, an includeReverted filter instead of isTopLevel for traces and transfers, a reverted field on traces and transfers, and DELEGATECALL and CALLCODE frames no longer counting as transfers. This page has not been re-checked against the Review text. On the client side, a monad-bft pull request (#2945) that starts the indexing backend is open.",
+        "MIP-16 moved to Review on November 19, 2026 (monad-crypto/MIPs #89) and can still change. On the client side, a monad-bft pull request (#2945) that starts the indexing backend is open.",
     },
   },
   clearSigning: {
@@ -1536,7 +1538,7 @@ const en = {
     mip15Note:
       "MIP-15 is in Review and is not active on any network. Verified against the specification and the official release notes on October 10, 2026.",
     mip16Note:
-      "MIP-16 is in Review. No Monad client release serves these methods: rpc.monad.xyz and testnet-rpc.monad.xyz answer -32601. Verified against the specification, the official release notes and the public RPC on October 13, 2026.",
+      "MIP-16 is in Review. No Monad client release serves these methods: rpc.monad.xyz and testnet-rpc.monad.xyz answer -32601. Verified against the specification, the official release notes and the public RPC on November 29, 2026.",
     mip18Note:
       "MIP-18 is in Review and is not active on any network. It needs MIP-7, which is also in Review. Verified against the specification and the official release notes on October 11, 2026.",
   },

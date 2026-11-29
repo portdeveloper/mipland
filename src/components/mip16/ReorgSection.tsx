@@ -5,8 +5,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { continuesChain, findRecoveryPoint, type BlockRef } from "./query";
 
-// Page 1 covered blocks 100 to 104; block 100 is finalized. The reorg swaps
-// in new versions of 103 and 104 before page 2 (105 to 106) is requested.
+// Three earlier pages ended at blocks 100, 102 and 104; block 100 is
+// finalized. The reorg swaps in new versions of 103 and 104 before the next
+// page (105 to 106) is requested.
 const BEFORE: BlockRef[] = [
   { number: 100, hash: "0x1a", parentHash: "0x09" },
   { number: 101, hash: "0x2b", parentHash: "0x1a" },
@@ -29,8 +30,10 @@ export function chainFor(reorg: boolean): BlockRef[] {
   return reorg ? AFTER : BEFORE;
 }
 
-/** What the client stored from page 1: number and hash of blocks 100 to 104. */
-export const RETAINED = new Map(BEFORE.slice(0, 5).map((b) => [b.number, b.hash]));
+/** What the client retained: number and hash of each page's cursorBlock. */
+export const RETAINED = new Map(
+  BEFORE.filter((b) => [100, 102, 104].includes(b.number)).map((b) => [b.number, b.hash]),
+);
 
 const STEPS = ["page1", "page2", "recover"] as const;
 type Step = (typeof STEPS)[number];
@@ -108,7 +111,7 @@ export default function ReorgSection() {
               <tbody>
                 {visible.map((b) => {
                   const stored = RETAINED.get(b.number);
-                  const isCursor = b.number === 104;
+                  const isCursor = RETAINED.has(b.number);
                   const isFrom2 = step !== "page1" && b.number === 105;
                   const isRecovery = step === "recover" && b.number === recovery;
                   const replaced = step === "recover" && stored !== undefined && stored !== b.hash;
