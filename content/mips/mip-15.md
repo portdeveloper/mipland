@@ -4,7 +4,7 @@
 
 **Network status:** Not activated on any network. The official release notes list no MIP-15 activation. Two of its EIPs have client code already: EIP-7843 (v0.15.2) and EIP-7981 (v0.16.3, gated behind the `MONAD_ETH_AMSTERDAM` revision and "not reachable on any current network").
 
-**Verified:** October 10, 2026, against the [canonical MIP-15 specification](https://github.com/monad-crypto/MIPs/blob/282d18125d6590447d9229550887581385649e48/MIPs/MIP-15.md) and the [official release notes](https://docs.monad.xyz/developer-essentials/changelog/releases).
+**Verified:** November 29, 2026, against the [canonical MIP-15 specification](https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-15.md) and the [official release notes](https://docs.monad.xyz/developer-essentials/changelog/releases).
 
 ## Summary
 
@@ -39,7 +39,7 @@ The MIP adds no compatibility or security considerations beyond those in the ori
 
 ## Sources
 
-- [Canonical MIP-15 specification (pinned revision)](https://github.com/monad-crypto/MIPs/blob/282d18125d6590447d9229550887581385649e48/MIPs/MIP-15.md): proposal status, adopted and excluded EIPs, the 40 gas per byte EIP-7981 rate.
+- [Canonical MIP-15 specification (pinned revision)](https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-15.md): proposal status, adopted and excluded EIPs, the 40 gas per byte EIP-7981 rate.
 - [EIP specifications at the revision MIP-15 pins](https://github.com/ethereum/EIPs/tree/b6d3f2c65aad65bb09856db6db50ae612b8bf8aa/EIPS): opcode numbers, gas costs and log fields.
 - [Monad release notes](https://docs.monad.xyz/developer-essentials/changelog/releases): EIP-7843 client support in v0.15.2, EIP-7981 gated in v0.16.3, no MIP-15 activation as of the verification date.
 - [Monad opcode pricing](https://docs.monad.xyz/developer-essentials/opcode-pricing): access list entries warm the whole page under MIP-8.

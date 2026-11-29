@@ -4,8 +4,8 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/i18n/LanguageContext";
 import {
+  COMPARISON_MIN_WEI,
   DUST_THRESHOLD_WEI,
-  EXTERNAL_REWARD_MIN_WEI,
   SAMPLE,
   SAMPLE_FEES_MON,
   SAMPLE_FEES_WEI,
@@ -23,16 +23,16 @@ const MAX_COUNT = Math.max(...BUCKETS.map((b) => b.count));
 
 const THRESHOLDS = [
   { key: "gwei", wei: DUST_THRESHOLD_WEI, mon: 1e-9 },
-  { key: "mon", wei: EXTERNAL_REWARD_MIN_WEI, mon: 1 },
+  { key: "mon", wei: COMPARISON_MIN_WEI, mon: 1 },
 ];
 
 const range = (lo: number, hi: number) => `${lo} to ${hi} MON`;
 
 export default function ThresholdSection() {
   const { t } = useLanguage();
-  const [key, setKey] = useState("mon");
+  const [key, setKey] = useState("gwei");
   const [hover, setHover] = useState<number | null>(null);
-  const threshold = THRESHOLDS.find((th) => th.key === key) ?? THRESHOLDS[1];
+  const threshold = THRESHOLDS.find((th) => th.key === key) ?? THRESHOLDS[0];
   const { blocks, feeShare } = burnedUnder(SAMPLE_FEES_WEI, threshold.wei);
   const total = SAMPLE_FEES_WEI.length;
 

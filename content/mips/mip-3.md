@@ -4,7 +4,7 @@
 
 **Network status:** Activated with the MONAD_NINE upgrade on Monad mainnet on March 19, 2026, 14:30 UTC, and on testnet on March 10, 2026, 14:30 UTC.
 
-**Verified:** October 11, 2026, against the [canonical MIP-3 specification](https://github.com/monad-crypto/MIPs/blob/282d18125d6590447d9229550887581385649e48/MIPs/MIP-3.md) and the [official v0.13.0 release notes](https://docs.monad.xyz/developer-essentials/changelog/releases#v0-13-0-monad_nine).
+**Verified:** November 29, 2026, against the [canonical MIP-3 specification](https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-3.md) and the [official v0.13.0 release notes](https://docs.monad.xyz/developer-essentials/changelog/releases#v0-13-0-monad_nine).
 
 **Summary:** Replaces the EVM's quadratic memory-expansion cost with a linear
 model, so large memory regions become predictable to price.
@@ -27,6 +27,10 @@ quadratic formula overcharges for the resources memory actually uses.
 - A call that exceeds the remaining memory halts exceptionally and consumes all
   gas left in that call frame. It does not revert with return data. (The spec
   said "reverts" until July 28, 2026.)
+- The spec's rationale: reverting and returning the remaining gas was the
+  alternative. Halting follows the convention that errors in executing code
+  consume all gas, and matches the earlier behavior, where expanding memory
+  past what the remaining gas pays for is an out-of-gas halt.
 
 ## Backwards compatibility
 
@@ -36,7 +40,7 @@ more than 8 MB now halt exceptionally.
 
 ## Sources
 
-- [Canonical MIP-3 specification (pinned revision)](https://github.com/monad-crypto/MIPs/blob/282d18125d6590447d9229550887581385649e48/MIPs/MIP-3.md): proposal status, cost formula, 8 MB pool rules.
+- [Canonical MIP-3 specification (pinned revision)](https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-3.md): proposal status, cost formula, 8 MB pool rules.
 - [Monad v0.13.0 (MONAD_NINE) release notes](https://docs.monad.xyz/developer-essentials/changelog/releases#v0-13-0-monad_nine): MIP-3 is gated by the MONAD_NINE revision, activated at timestamp 1773153000 on testnet and 1773930600 on mainnet.
 
 ## Discussion link

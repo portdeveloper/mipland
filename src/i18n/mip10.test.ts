@@ -104,6 +104,6 @@ describe("MIP-10 copy", () => {
     expect(en.mip10.hero.desc).toContain("MIP-10 is in Review");
     expect(en.mip10.hero.desc).toContain("v0.16.2");
     expect(en.footer.mip10Note).toContain("stage 3 of 4");
-    expect(en.footer.mip10Note).toContain("October 13, 2026");
+    expect(en.footer.mip10Note).toContain("November 29, 2026");
   });
 });

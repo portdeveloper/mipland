@@ -4,7 +4,7 @@
 
 **Network status:** Activated with the MONAD_NINE upgrade on Monad mainnet on March 19, 2026, 14:30 UTC, and on testnet on March 10, 2026, 14:30 UTC.
 
-**Verified:** October 11, 2026, against the [canonical MIP-4 specification](https://github.com/monad-crypto/MIPs/blob/282d18125d6590447d9229550887581385649e48/MIPs/MIP-4.md) and the [official v0.13.0 release notes](https://docs.monad.xyz/developer-essentials/changelog/releases#v0-13-0-monad_nine).
+**Verified:** November 29, 2026, against the [canonical MIP-4 specification](https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-4.md) and the [official v0.13.0 release notes](https://docs.monad.xyz/developer-essentials/changelog/releases#v0-13-0-monad_nine).
 
 **Summary:** Adds a precompile at `0x1001` that lets a contract check
 mid-execution whether the transaction would fail Monad's reserve balance check,
@@ -44,7 +44,7 @@ call it are unaffected.
 
 ## Sources
 
-- [Canonical MIP-4 specification (pinned revision)](https://github.com/monad-crypto/MIPs/blob/282d18125d6590447d9229550887581385649e48/MIPs/MIP-4.md): proposal status, interface, call and revert rules.
+- [Canonical MIP-4 specification (pinned revision)](https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-4.md): proposal status, interface, call and revert rules.
 - [Monad v0.13.0 (MONAD_NINE) release notes](https://docs.monad.xyz/developer-essentials/changelog/releases#v0-13-0-monad_nine): MIP-4 is gated by the MONAD_NINE revision, activated at timestamp 1773153000 on testnet and 1773930600 on mainnet.
 
 ## Discussion link

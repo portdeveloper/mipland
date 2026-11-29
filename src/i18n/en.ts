@@ -843,7 +843,7 @@ const en = {
       current: "Monad today",
       stage1Note: "The format before MIP-10.",
       stage2Note: "v0.15.2, on testnet July 27, 2026. The release notes call this \"stage 1\".",
-      stage3Note: "v0.16.2, on testnet September 3 and mainnet September 10, 2026.",
+      stage3Note: "v0.16.2, on testnet September 3 and mainnet September 10, 2026. Still the stage in v0.16.7.",
       stage4Note: "Not in any release yet.",
       matrixTitle: "Can two nodes talk?",
       matrixDesc:
@@ -851,7 +851,7 @@ const en = {
       yes: "yes",
       no: "no",
       pendingNote:
-        "Two spec rules, canonical depth and reserved bits (monad-bft #3247) and the commitment fix (#3248), merged on October 5, 2026 and are not in v0.16.2.",
+        "Two spec rules, canonical depth and reserved bits (monad-bft #3247) and the commitment fix (#3248), merged on October 5, 2026. Both are in v0.16.7, released on testnet November 19 and mainnet November 26, 2026.",
     },
     takeaways: {
       title: "Who this affects",
@@ -888,7 +888,7 @@ const en = {
       mip11Tab: "With MIP-11",
       block: "Block",
       todayCoinbase: "Credited to the beneficiary (block.coinbase)",
-      todayManual: "Optional: the validator calls externalReward by hand, pays gas, sends at least 1 MON",
+      todayManual: "Optional: the validator calls externalReward by hand and pays gas",
       todayPool: "Staking pool",
       usuallyZero: "usually nothing",
       mipAccount: "Collected in the distribution account",
@@ -920,9 +920,9 @@ const en = {
     threshold: {
       title: "The minimum amount decides how much is burned",
       subtitle:
-        "The spec says fees under dust_threshold are burned instead of distributed. The staking docs have two different minimums that could be meant. Pick one to see what it does to real blocks.",
+        "The spec says fees under dust_threshold are burned instead of distributed, and gives no number. The staking contract's DUST_THRESHOLD is 1 gwei, and externalReward accepts 1 gwei today. A 1 MON minimum is shown for comparison.",
       gweiName: "1 gwei (DUST_THRESHOLD)",
-      monName: "1 MON (externalReward minimum today)",
+      monName: "1 MON (for comparison)",
       chartTitle: "Sampled blocks by total priority fees",
       axis: "priority fees per block, MON",
       blocks: "blocks",
@@ -930,9 +930,9 @@ const en = {
       blocksBurned: "Blocks with fees burned",
       feesBurned: "Share of priority fees burned",
       gweiDesc:
-        "DUST_THRESHOLD is the smallest allowed delegation, 1 gwei. Every sampled block clears it.",
+        "DUST_THRESHOLD is the smallest allowed delegation, 1 gwei. externalReward accepts 1 gwei and up today. Every sampled block clears it.",
       monDesc:
-        "externalReward rejects anything under 1 MON today. If that minimum carries over, almost every block's fees are burned.",
+        "No current rule sets a 1 MON minimum. It shows how much the number matters: at 1 MON, almost every block's fees would be burned.",
       sample:
         "{count} blocks, every 1,440th from {from} to {to}, about one day ending {date}. Fees summed as gas limit times effective priority fee, since Monad charges the gas limit.",
     },
@@ -953,7 +953,7 @@ const en = {
       openTitle: "What the spec leaves open",
       q1Title: "Which minimum applies.",
       q1Desc:
-        "dust_threshold could mean the 1 gwei delegation minimum or the 1 MON externalReward minimum. In the sample that is the difference between burning none of the fees and burning 76% of them.",
+        "The spec names dust_threshold without a value. The staking contract's DUST_THRESHOLD is 1 gwei, and externalReward accepts 1 gwei today. At 1 gwei none of the sampled fees are burned. At 1 MON, 76% would be.",
       q2Title: "Whether commission is taken.",
       q2Desc:
         "The spec says external_rewards will be changed so it \u201cremoves the commission fee.\u201d That can be read as starting to deduct commission or as continuing not to.",
@@ -1121,7 +1121,7 @@ const en = {
       title: "Who called the caller?",
       depth: "How many calls deep the current code is running.",
       callern: "The caller of any frame further up the call stack.",
-      desc: "MIP-18 is in Review and is not active on any network. It adds two opcodes under MIP-7's 0xAE prefix. The spec says they are for future Monad protocol upgrades and does not name them yet.",
+      desc: "MIP-18 is in Review and is not active on any network. It adds two opcodes under MIP-7's 0xAE prefix. The spec gives two uses: finding the user behind a router, and letting a contract refuse to run while a given contract is higher in the call stack.",
     },
     stack: {
       title: "Step through a call stack",
@@ -1202,7 +1202,7 @@ const en = {
       card3Desc:
         "A contract can act differently depending on how deep it is or who sits higher in the stack. Tools that assume only the direct caller, calldata and state matter may need changes.",
       openQuestion:
-        "The spec gives no use case beyond future Monad upgrades in development at Category Labs. Until those are published, the page can show what the opcodes return, but not which feature needs them.",
+        "The spec now names two uses. An app can treat CALLERN(1) as the user when CALLERN(0) is a router it knows. A contract can guard against read-only reentrancy by reverting if a producer contract is anywhere above it in the stack. Reverting when an address is an ancestor is sound, because callers can add frames but cannot remove them. Allowing because an address is an ancestor is not.",
     },
   },
   mip16: {
@@ -1528,19 +1528,19 @@ const en = {
     mip7Note:
       "MIP-7 aligns with EIP-8163, which reserves 0xAE on Ethereum L1 for non-L1 extension use. No selector is assigned yet. MIP-18 (in Review) proposes 0x00 and 0x01; future MIPs will claim other slots.",
     mip12Note:
-      "MIP-12 is Final. Its target vote pace changed from 400ms to 300ms and activated on Monad mainnet at round 89,758,000 (July 23, 2026, about 14:30 UTC). Verified against the pinned specification and official release notes on October 4, 2026. Target cadence does not guarantee observed latency or finality.",
+      "MIP-12 is Final. Its target vote pace changed from 400ms to 300ms and activated on Monad mainnet at round 89,758,000 (July 23, 2026, about 14:30 UTC). Verified against the pinned specification and official release notes on November 29, 2026. Target cadence does not guarantee observed latency or finality.",
     mip11Note:
-      "MIP-11 is a Draft and is not active on any network. Verified against the specification, the official release notes and the staking API reference on October 11, 2026.",
+      "MIP-11 is a Draft and is not active on any network. Verified against the specification, the official release notes, the staking API reference and the staking precompile on November 29, 2026.",
     mip12ActivationSource: "Official activation evidence (release notes)",
     mip10Note:
-      "MIP-10 is in Review. Since v0.16.2, Monad testnet and mainnet publish proposals in the v1 format and still accept v0 (stage 3 of 4). Verified against the specification, the official release notes and monad-bft on October 13, 2026.",
+      "MIP-10 is in Review. Since v0.16.2, Monad testnet and mainnet publish proposals in the v1 format and still accept v0 (stage 3 of 4). Verified against the specification, the official release notes and monad-bft on November 29, 2026.",
     mip10RolloutSource: "Rollout in the release notes (v0.16.2)",
     mip15Note:
-      "MIP-15 is in Review and is not active on any network. Verified against the specification and the official release notes on October 10, 2026.",
+      "MIP-15 is in Review and is not active on any network. Verified against the specification and the official release notes on November 29, 2026.",
     mip16Note:
       "MIP-16 is in Review. No Monad client release serves these methods: rpc.monad.xyz and testnet-rpc.monad.xyz answer -32601. Verified against the specification, the official release notes and the public RPC on November 29, 2026.",
     mip18Note:
-      "MIP-18 is in Review and is not active on any network. It needs MIP-7, which is also in Review. Verified against the specification and the official release notes on October 11, 2026.",
+      "MIP-18 is in Review and is not active on any network. It needs MIP-7, which is also in Review. Verified against the specification and the official release notes on November 29, 2026.",
   },
   specDisclaimer: {
     prefix: "The information on this page should not be quoted. Please refer to ",

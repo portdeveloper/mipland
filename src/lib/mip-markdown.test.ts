@@ -66,7 +66,7 @@ describe(".md route handlers", () => {
     expect(body.replace(/\s+/g, " ")).toContain(
       "halts exceptionally and consumes all gas left in that call frame",
     );
-    expect(body).toContain("282d18125d6590447d9229550887581385649e48");
+    expect(body).toContain("fb172f8b85f85156c463f2496b056fc030c6b16c");
     expect(body).not.toContain("TODO(author)");
   });
 
@@ -88,7 +88,7 @@ describe(".md route handlers", () => {
     expect(body).toContain(
       "Every revert consumes all gas given to the call frame",
     );
-    expect(body).toContain("282d18125d6590447d9229550887581385649e48");
+    expect(body).toContain("fb172f8b85f85156c463f2496b056fc030c6b16c");
     expect(body).not.toContain("TODO(author)");
   });
 
@@ -106,7 +106,7 @@ describe(".md route handlers", () => {
     expect(body).toContain("2,000,000 bytes | 1,500,000 bytes");
     expect(body).toContain("25 MON | 18 MON | 28% lower");
     expect(body).toContain("62.5 to 60 MON per second");
-    expect(body).toContain("2a7e18894f1e55fb043080cb8cef15c7f5647768");
+    expect(body).toContain("fb172f8b85f85156c463f2496b056fc030c6b16c");
     expect(body).toContain("releases#v0-15-1");
     expect(body).not.toContain("Draft (not live on mainnet)");
   });
@@ -117,7 +117,7 @@ describe(".md route handlers", () => {
     expect(body).toContain("**Proposal status:** Review");
     expect(body).not.toContain("**Proposal status:** Draft");
     expect(body).toContain("at the very end of the code has no selector");
-    expect(body).toContain("282d18125d6590447d9229550887581385649e48");
+    expect(body).toContain("fb172f8b85f85156c463f2496b056fc030c6b16c");
   });
 
   it("mip-15.md serves status, adopted EIPs, and the Monad access list rate", async () => {
@@ -130,7 +130,7 @@ describe(".md route handlers", () => {
     }
     expect(body).toContain("800 gas per address and 1,280 gas per storage key");
     expect(body).toContain("EIP-7928, Block-Level Access Lists");
-    expect(body).toContain("282d18125d6590447d9229550887581385649e48");
+    expect(body).toContain("fb172f8b85f85156c463f2496b056fc030c6b16c");
   });
 
   it("mip-11.md serves Draft status, the distribution account, and both minimums", async () => {
@@ -141,7 +141,7 @@ describe(".md route handlers", () => {
     expect(body).toContain("0xfee5fee5fee5fee5fee5fee5fee5fee5fee5fee5");
     expect(body).toContain("1 gwei (1e9 wei)");
     expect(body).toContain("197 of 200 blocks had less than 1 MON");
-    expect(body).toContain("282d18125d6590447d9229550887581385649e48");
+    expect(body).toContain("fb172f8b85f85156c463f2496b056fc030c6b16c");
   });
 
   it("mip-10.md serves status, rollout stage, and the assignment seed", async () => {
@@ -150,7 +150,7 @@ describe(".md route handlers", () => {
     expect(body).toContain("**Proposal status:** Review");
     expect(body).toContain("stage 3 of the spec's four-stage rollout");
     expect(body).toContain("LE64(floor(unix_ts_ms / 2048))");
-    expect(body).toContain("5abe8ccd319828dfc999877f14af93012ee75f6f");
+    expect(body).toContain("fb172f8b85f85156c463f2496b056fc030c6b16c");
   });
 
   it("mip-16.md serves status, the pagination rule, and the pinned spec", async () => {
@@ -169,8 +169,8 @@ describe(".md route handlers", () => {
     expect(body).toContain("Not activated on any network");
     expect(body).toContain("| `0xAE 0x00` | `CALLSTACKDEPTH` |");
     expect(body).toContain("| `0xAE 0x01` | `CALLERN` |");
-    expect(body).toContain("SHOULD NOT use `CALLERN(n)` with `n > 0` for authorization");
-    expect(body).toContain("282d18125d6590447d9229550887581385649e48");
+    expect(body).toContain("should not use `CALLERN(n)` with `n > 0` for authorization");
+    expect(body).toContain("fb172f8b85f85156c463f2496b056fc030c6b16c");
   });
 });
 

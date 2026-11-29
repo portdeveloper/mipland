@@ -27,8 +27,8 @@ notes, and a path to activation.
   derives which validator gets each chunk from a public seed; see `mip-10.md`.
 - **MIP-11: Automatic Priority Fee Distribution.** Draft, not active on any
   network. Sends each block's priority fees to the leading validator's staking
-  pool instead of its beneficiary address. The spec leaves the minimum amount
-  and commission handling unclear; see `mip-11.md`.
+  pool instead of its beneficiary address. The spec gives no value for the minimum amount
+  and leaves commission handling unclear; see `mip-11.md`.
 - **MIP-12: Decrease Block Time.** Final; its 400ms to 300ms target vote pace
   activated on Monad mainnet at round 89,758,000 (July 23, 2026). Per-block
   transaction, gas, and byte limits fell 25%; the block reward fell from 25 to

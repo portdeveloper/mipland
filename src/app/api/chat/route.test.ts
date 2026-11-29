@@ -70,9 +70,9 @@ describe("chat request evidence", () => {
     expect(system).toContain("Activated with the MONAD_TEN upgrade on Monad mainnet");
     expect(system).toContain("https://docs.monad.xyz/developer-essentials/changelog/releases#v0-16-1");
     expect(system).toContain(
-      "https://github.com/monad-crypto/MIPs/blob/b49e9034087924cf208266e6be9cb910457fcf9c/MIPs/MIP-8.md",
+      "https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-8.md",
     );
-    expect(system).toContain("**Verified:** October 4, 2026");
+    expect(system).toContain("**Verified:** November 29, 2026");
     expect(system).toContain(EVIDENCE_RULE);
     // Today's date travels separately from the content verification date.
     expect(system).toContain("Current date (UTC): 2026-10-05");

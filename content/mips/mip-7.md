@@ -4,7 +4,7 @@
 
 **Network status:** No activation evidence in this bundle. The official release notes record no MIP-7 activation on any network.
 
-**Verified:** October 11, 2026, against the [canonical MIP-7 specification](https://github.com/monad-crypto/MIPs/blob/282d18125d6590447d9229550887581385649e48/MIPs/MIP-7.md) and the [official release notes](https://docs.monad.xyz/developer-essentials/changelog/releases).
+**Verified:** November 29, 2026, against the [canonical MIP-7 specification](https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-7.md) and the [official release notes](https://docs.monad.xyz/developer-essentials/changelog/releases).
 
 **Summary:** Reserves opcode `0xAE` (`EXTENSION`) as a prefix for Monad-specific
 opcodes, so new opcodes can be added without colliding with future Ethereum
@@ -83,7 +83,7 @@ after `0xAE` stays a valid jump destination.
 
 ## Sources
 
-- [Canonical MIP-7 specification (pinned revision)](https://github.com/monad-crypto/MIPs/blob/282d18125d6590447d9229550887581385649e48/MIPs/MIP-7.md): proposal status (Review since October 5, 2026), encoding rules, argument encodings, rationale and compatibility.
+- [Canonical MIP-7 specification (pinned revision)](https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-7.md): proposal status (Review since October 5, 2026), encoding rules, argument encodings, rationale and compatibility.
 - [EIP-8163](https://eips.ethereum.org/EIPS/eip-8163): reserves `0xAE` on Ethereum L1 for non-L1 extensions.
 - [Monad release notes](https://docs.monad.xyz/developer-essentials/changelog/releases): no MIP-7 activation listed as of the verification date.
 

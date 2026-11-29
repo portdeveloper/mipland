@@ -22,7 +22,7 @@ describe("MIP-3 knowledge bundle", () => {
       "https://forum.monad.xyz/t/mip-3-linear-evm-memory-cost/362",
     );
     expect(bundle).toContain(
-      "https://github.com/monad-crypto/MIPs/blob/282d18125d6590447d9229550887581385649e48/MIPs/MIP-3.md",
+      "https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-3.md",
     );
     expect(bundle).not.toContain("TODO(author)");
   });
@@ -55,7 +55,7 @@ describe("MIP-4 knowledge bundle", () => {
       "https://forum.monad.xyz/t/mip-4-reserve-balance-introspection/363",
     );
     expect(bundle).toContain(
-      "https://github.com/monad-crypto/MIPs/blob/282d18125d6590447d9229550887581385649e48/MIPs/MIP-4.md",
+      "https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-4.md",
     );
     expect(bundle).not.toContain("TODO(author)");
   });
@@ -85,7 +85,7 @@ describe("MIP-7 knowledge bundle", () => {
       "https://forum.monad.xyz/t/mip-7-extension-opcodes/387",
     );
     expect(bundle).toContain(
-      "https://github.com/monad-crypto/MIPs/blob/282d18125d6590447d9229550887581385649e48/MIPs/MIP-7.md",
+      "https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-7.md",
     );
     expect(bundle).not.toContain("TODO(author)");
   });
@@ -105,7 +105,7 @@ describe("MIP-12 knowledge bundle", () => {
     expect(bundle).toContain("25 MON | 18 MON | 28% lower");
     expect(bundle).toContain("62.5 to 60 MON per second");
     expect(bundle).toContain("does not guarantee a particular observed block latency or time to finality");
-    expect(bundle).toContain("Verified:** October 4, 2026");
+    expect(bundle).toContain("Verified:** November 29, 2026");
     expect(bundle).not.toContain("Draft (not live on mainnet)");
     expect(bundle).not.toContain("A draft consensus-layer change, not yet live on mainnet");
   });
@@ -134,13 +134,13 @@ describe("MIP-18 knowledge bundle", () => {
 });
 
 describe("MIP-11 knowledge bundle", () => {
-  it("includes MIP-11 with its Draft status and the open minimum-amount question", async () => {
+  it("includes MIP-11 with its Draft status and the tested externalReward bounds", async () => {
     const bundle = await getKnowledgeBundle();
 
     expect(bundle).toContain("<!-- file: mip-11.md -->");
     expect(bundle).toContain("# MIP-11: Automatic Priority Fee Distribution");
     expect(bundle).toContain("MIP-11: Automatic Priority Fee Distribution.** Draft");
-    expect(bundle).toContain("The spec does not say which one applies");
+    expect(bundle).toContain("externalReward` accepts 1 gwei to 10,000,000 MON today");
   });
 });
 

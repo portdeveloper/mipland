@@ -4,7 +4,7 @@
 
 **Network status:** Not activated on any network. The official release notes list no MIP-18 activation. MIP-18 requires MIP-7, which is also in Review and not active.
 
-**Verified:** October 11, 2026, against the [canonical MIP-18 specification](https://github.com/monad-crypto/MIPs/blob/282d18125d6590447d9229550887581385649e48/MIPs/MIP-18.md) and the [official release notes](https://docs.monad.xyz/developer-essentials/changelog/releases).
+**Verified:** November 29, 2026, against the [canonical MIP-18 specification](https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-18.md) and the [official release notes](https://docs.monad.xyz/developer-essentials/changelog/releases).
 
 ## Summary
 
@@ -12,7 +12,10 @@ MIP-18 adds two opcodes under MIP-7's `EXTENSION` (`0xAE`) prefix. `CALLSTACKDEP
 
 ## Motivation
 
-The spec gives one reason: the opcodes "are intended to support future Monad protocol upgrades under development at Category Labs." It does not name those upgrades.
+The spec gives two uses.
+
+- **Identifying users behind routers.** AMMs, referral systems and venues with tiered fees want to know which user a router or aggregator is acting for. `ORIGIN` only works when the user is an EOA that sent the transaction itself, so it fails for smart accounts, relayers, bundlers and sponsors. Today every contract in the path has to forward the user in calldata, and the value is an unverified claim. With `CALLERN`, if the immediate caller (`CALLERN(0)`) is a known router, the router's caller (`CALLERN(1)`) is the user, and so on through a chain of known routers.
+- **Reentrancy protection.** In read-only reentrancy, a producer contract makes an external call while its state is inconsistent, and a consumer contract reads a price or rate from it during that window. Locks, including transient-storage locks (EIP-1153), need the producer to set and expose them, which a deployed, non-upgradeable producer cannot do. A consumer can instead loop `n` from `0` to `CALLSTACKDEPTH` and revert if `CALLERN(n)` is the producer. The consumer then also reverts on a legitimate callback from the producer.
 
 ## Opcodes
 
@@ -40,14 +43,15 @@ Under MIP-7, `0xAE 0x00` and `0xAE 0x01` currently behave like `INVALID`. Code t
 
 ## Security considerations
 
-- **Authorization.** Checking `CALLERN(n)` for `n > 0` has the same weakness as checking `ORIGIN`. If an attacker gets a privileged account to call an attacker-controlled contract, that contract can call onward and the privileged account still shows up at `CALLERN(1)`. The spec says contracts SHOULD NOT use `CALLERN(n)` with `n > 0` for authorization.
+- **Authorization.** Checking `CALLERN(n)` for `n > 0` has the same weakness as checking `ORIGIN`. If an attacker gets a privileged account to call an attacker-controlled contract, that contract can call onward and the privileged account still shows up at `CALLERN(1)`. The spec says contracts should not use `CALLERN(n)` with `n > 0` for authorization.
+- **Ancestor checks are asymmetric.** Callers can insert frames but cannot remove them. "Revert if contract X is an ancestor" is sound: the worst case is a revert that was not needed. "Allow if contract X is an ancestor" is unsound: the worst case is trusting a call that should not be trusted.
 - **Context-dependent behavior.** Both opcodes let a contract behave differently depending on how it was reached. Transaction simulation, account abstraction validation and static analysis tools that assume behavior depends only on the immediate caller, calldata and state may need updating.
 - **Call depth.** `CALLSTACKDEPTH` exposes the depth directly. The 63/64 gas forwarding rule already makes the 1024 depth limit unreachable in practice, so the spec does not expect new griefing vectors.
 
 ## Sources
 
-- [Canonical MIP-18 specification (pinned revision)](https://github.com/monad-crypto/MIPs/blob/282d18125d6590447d9229550887581385649e48/MIPs/MIP-18.md): proposal status, selectors, gas costs, semantics and security considerations.
-- [MIP-7 specification (pinned revision)](https://github.com/monad-crypto/MIPs/blob/282d18125d6590447d9229550887581385649e48/MIPs/MIP-7.md): the `EXTENSION` prefix both opcodes use.
+- [Canonical MIP-18 specification (pinned revision)](https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-18.md): proposal status, motivation, selectors, gas costs, semantics and security considerations.
+- [MIP-7 specification (pinned revision)](https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-7.md): the `EXTENSION` prefix both opcodes use.
 - [Monad release notes](https://docs.monad.xyz/developer-essentials/changelog/releases): no MIP-18 activation listed as of the verification date.
 
 ## Discussion

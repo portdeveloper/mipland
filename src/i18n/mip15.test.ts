@@ -6,7 +6,7 @@ describe("MIP-15 copy", () => {
   it("states Review status and no activation", () => {
     expect(en.home.mip15.subtitle).toContain("not active on any network");
     expect(en.mip15.hero.desc).toContain("in Review");
-    expect(en.footer.mip15Note).toContain("October 10, 2026");
+    expect(en.footer.mip15Note).toContain("November 29, 2026");
   });
 
   it("uses Monad's 40 gas per byte EIP-7981 rate", () => {

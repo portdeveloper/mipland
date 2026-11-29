@@ -32,7 +32,7 @@ const FOOTER_DATA: Record<string, {
   },
   "/mip-10": {
     specUrl:
-      "https://github.com/monad-crypto/MIPs/blob/5abe8ccd319828dfc999877f14af93012ee75f6f/MIPs/MIP-10.md",
+      "https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-10.md",
     specLabel: "MIP-10 on GitHub",
     noteKey: "footer.mip10Note",
     activationUrl:
@@ -41,13 +41,13 @@ const FOOTER_DATA: Record<string, {
   },
   "/mip-11": {
     specUrl:
-      "https://github.com/monad-crypto/MIPs/blob/282d18125d6590447d9229550887581385649e48/MIPs/MIP-11.md",
+      "https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-11.md",
     specLabel: "MIP-11 on GitHub",
     noteKey: "footer.mip11Note",
   },
   "/mip-12": {
     specUrl:
-      "https://github.com/monad-crypto/MIPs/blob/2a7e18894f1e55fb043080cb8cef15c7f5647768/MIPs/MIP-12.md",
+      "https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-12.md",
     specLabel: "MIP-12 on GitHub",
     noteKey: "footer.mip12Note",
     activationUrl:
@@ -55,19 +55,19 @@ const FOOTER_DATA: Record<string, {
   },
   "/mip-15": {
     specUrl:
-      "https://github.com/monad-crypto/MIPs/blob/282d18125d6590447d9229550887581385649e48/MIPs/MIP-15.md",
+      "https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-15.md",
     specLabel: "MIP-15 on GitHub",
     noteKey: "footer.mip15Note",
   },
   "/mip-16": {
     specUrl:
-      "https://github.com/monad-crypto/MIPs/blob/5abe8ccd319828dfc999877f14af93012ee75f6f/MIPs/MIP-16.md",
+      "https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-16.md",
     specLabel: "MIP-16 on GitHub",
     noteKey: "footer.mip16Note",
   },
   "/mip-18": {
     specUrl:
-      "https://github.com/monad-crypto/MIPs/blob/282d18125d6590447d9229550887581385649e48/MIPs/MIP-18.md",
+      "https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-18.md",
     specLabel: "MIP-18 on GitHub",
     noteKey: "footer.mip18Note",
   },

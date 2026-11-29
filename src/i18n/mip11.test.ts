@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import en from "./en";
 import {
+  COMPARISON_MIN_WEI,
   DUST_THRESHOLD_WEI,
   EXTERNAL_REWARD_MIN_WEI,
   SAMPLE_FEES_WEI,
@@ -17,7 +18,8 @@ describe("MIP-11 minimum amount", () => {
   it("matches the figures quoted in the copy and knowledge file", () => {
     expect(SAMPLE_FEES_WEI).toHaveLength(200);
     expect(burnedUnder(SAMPLE_FEES_WEI, DUST_THRESHOLD_WEI).blocks).toBe(0);
-    const atOneMon = burnedUnder(SAMPLE_FEES_WEI, EXTERNAL_REWARD_MIN_WEI);
+    expect(EXTERNAL_REWARD_MIN_WEI).toBe(DUST_THRESHOLD_WEI);
+    const atOneMon = burnedUnder(SAMPLE_FEES_WEI, COMPARISON_MIN_WEI);
     expect(atOneMon.blocks).toBe(197);
     expect(Math.round(atOneMon.feeShare * 100)).toBe(76);
   });
@@ -33,7 +35,7 @@ describe("MIP-11 delegator cut", () => {
 describe("MIP-11 copy", () => {
   it("states Draft status and no activation", () => {
     expect(en.mip11.hero.desc).toContain("Draft and is not active on any network");
-    expect(en.footer.mip11Note).toContain("October 11, 2026");
+    expect(en.footer.mip11Note).toContain("November 29, 2026");
     expect(en.mip11.affected.q1Desc).toContain("76%");
   });
 });

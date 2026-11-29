@@ -30,7 +30,7 @@ describe("MIP-18 CALLERN", () => {
 describe("MIP-18 copy", () => {
   it("states Review status and no activation", () => {
     expect(en.mip18.hero.desc).toContain("in Review and is not active on any network");
-    expect(en.footer.mip18Note).toContain("October 11, 2026");
+    expect(en.footer.mip18Note).toContain("November 29, 2026");
   });
 
   it("MIP-7 no longer claims every selector is unassigned", () => {

@@ -2,7 +2,10 @@ import sample from "./priority-fee-sample.json";
 
 export const BLOCK_REWARD_MON = 18; // REWARD in the staking docs
 export const DUST_THRESHOLD_WEI = BigInt(1e9); // 1 gwei
-export const EXTERNAL_REWARD_MIN_WEI = BigInt(1e18); // 1 MON, current externalReward bound
+// externalReward accepts 1 gwei to 10,000,000 MON on mainnet (eth_call, November 29, 2026).
+export const EXTERNAL_REWARD_MIN_WEI = DUST_THRESHOLD_WEI;
+/** Not a current rule. Shown to compare against a much higher minimum. */
+export const COMPARISON_MIN_WEI = BigInt(1e18); // 1 MON
 
 export const SAMPLE = sample;
 export const SAMPLE_FEES_WEI: bigint[] = sample.priorityFeesWei.map((v) => BigInt(v));

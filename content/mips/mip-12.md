@@ -4,7 +4,7 @@
 
 **Network status:** Activated on Monad mainnet at round 89,758,000 (July 23, 2026, approximately 14:30 UTC).
 
-**Verified:** October 4, 2026, against the [canonical MIP-12 specification](https://github.com/monad-crypto/MIPs/blob/2a7e18894f1e55fb043080cb8cef15c7f5647768/MIPs/MIP-12.md) and the [official release notes](https://docs.monad.xyz/developer-essentials/changelog/releases#v0-15-1).
+**Verified:** November 29, 2026, against the [canonical MIP-12 specification](https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-12.md) and the [official release notes](https://docs.monad.xyz/developer-essentials/changelog/releases#v0-15-1).
 
 ## Summary
 
@@ -28,7 +28,7 @@ The MIP changes consensus parameters and does not change execution-layer behavio
 
 ## Sources
 
-- [Canonical MIP-12 specification (pinned revision)](https://github.com/monad-crypto/MIPs/blob/2a7e18894f1e55fb043080cb8cef15c7f5647768/MIPs/MIP-12.md) — proposal status and parameter values.
+- [Canonical MIP-12 specification (pinned revision)](https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-12.md) — proposal status and parameter values.
 - [Monad v0.15.1 release notes](https://docs.monad.xyz/developer-essentials/changelog/releases#v0-15-1) — mainnet activation round and date.
 - [Monad v0.15.0 release notes](https://docs.monad.xyz/developer-essentials/changelog/releases#v0-15-0) — testnet activation at round 43,821,000 (approximately July 9, 2026, 14:30 UTC).
 

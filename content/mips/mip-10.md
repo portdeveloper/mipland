@@ -2,9 +2,9 @@
 
 **Proposal status:** Review
 
-**Network status:** Rolling out. Since v0.16.2 (testnet September 3, 2026; mainnet September 10, 2026), nodes publish block proposals in the v1 format and still accept v0. That is stage 3 of the spec's four-stage rollout. Stage 4 (v1 only) is not in any release yet. Two spec rules, canonical tree depth and reserved bits (monad-bft #3247) and the `EncodingCommitment` fix (monad-bft #3248), merged on October 5, 2026 and are not in v0.16.2.
+**Network status:** Rolling out. Since v0.16.2 (testnet September 3, 2026; mainnet September 10, 2026), nodes publish block proposals in the v1 format and still accept v0. That is stage 3 of the spec's four-stage rollout. Stage 4 (v1 only) is not in any release: v0.16.7 (testnet November 19, 2026; mainnet November 26, 2026) still sets the stage to accept both, publish v1. Two spec rules, canonical tree depth and reserved bits (monad-bft #3247) and the `EncodingCommitment` fix (monad-bft #3248), merged on October 5, 2026 and are in the v0.16.6 and v0.16.7 tags.
 
-**Verified:** October 13, 2026, against the [canonical MIP-10 specification](https://github.com/monad-crypto/MIPs/blob/5abe8ccd319828dfc999877f14af93012ee75f6f/MIPs/MIP-10.md), the [official release notes](https://docs.monad.xyz/developer-essentials/changelog/releases) and the [monad-bft source](https://github.com/category-labs/monad-bft).
+**Verified:** November 29, 2026, against the [canonical MIP-10 specification](https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-10.md), the [official release notes](https://docs.monad.xyz/developer-essentials/changelog/releases) and the [monad-bft source](https://github.com/category-labs/monad-bft).
 
 ## Summary
 
@@ -72,16 +72,17 @@ What each check catches: a stale timestamp (timeliness), a non-minimal depth tha
 
 1. Accept v0 only (before MIP-10).
 2. Accept both, publish v0. Shipped in v0.15.2 on testnet July 27, 2026; the release notes call this "rollout deterministic stage 1".
-3. Accept both, publish v1. Shipped in v0.16.2 (testnet September 3, mainnet September 10, 2026). Current stage.
+3. Accept both, publish v1. Shipped in v0.16.2 (testnet September 3, mainnet September 10, 2026). Current stage, including in v0.16.7.
 4. Accept v1 only. Not released.
 
 Each stage must be fully adopted before the next. Nodes one stage apart interoperate; nodes two or more stages apart do not.
 
 ## Sources
 
-- [Canonical MIP-10 specification (pinned revision)](https://github.com/monad-crypto/MIPs/blob/5abe8ccd319828dfc999877f14af93012ee75f6f/MIPs/MIP-10.md): proposal status, parameters, encoding, assignment, validation and rollout stages.
-- [Monad release notes](https://docs.monad.xyz/developer-essentials/changelog/releases#v0-16-2): v0.15.2 (stage 2 on testnet) and v0.16.2 (stage 3 on testnet and mainnet).
+- [Canonical MIP-10 specification (pinned revision)](https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-10.md): proposal status, parameters, encoding, assignment, validation and rollout stages.
+- [Monad release notes](https://docs.monad.xyz/developer-essentials/changelog/releases#v0-16-2): v0.15.2 (stage 2 on testnet), v0.16.2 (stage 3 on testnet and mainnet), v0.16.6 (lists #3247 and #3248) and v0.16.7 (release dates).
 - [monad-bft #2811](https://github.com/category-labs/monad-bft/pull/2811), [#3177](https://github.com/category-labs/monad-bft/pull/3177), [#3247](https://github.com/category-labs/monad-bft/pull/3247), [#3248](https://github.com/category-labs/monad-bft/pull/3248): reference implementation, stage 3 rollout, and the two October 5 fixes.
+- [monad-bft rollout stage at v0.16.7](https://github.com/category-labs/monad-bft/blob/v0.16.7/monad-node-config/src/raptorcast.rs): `CURRENT_STAGE` is `AcceptBothPublishV1`.
 
 ## Discussion
 

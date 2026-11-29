@@ -8,7 +8,7 @@ describe("MIP-12 localized status", () => {
     expect(en.mip12.hero.desc).toContain("round 89,758,000");
     expect(en.mip12.why.chartNote).toContain("limits fall 25%");
     expect(en.footer.mip12Note).toContain("activated on Monad mainnet");
-    expect(en.footer.mip12Note).toContain("October 4, 2026");
+    expect(en.footer.mip12Note).toContain("November 29, 2026");
     expect(en.footer.mip12ActivationSource).toContain("activation evidence");
 
     expect(zh.home.mip12.description).toContain("已定稿");
