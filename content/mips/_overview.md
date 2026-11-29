@@ -48,6 +48,34 @@ notes, and a path to activation.
   network. Adds `CALLSTACKDEPTH` (`0xAE 0x00`) and `CALLERN` (`0xAE 0x01`)
   under MIP-7's extension prefix, 2 gas each; see `mip-18.md`.
 
+## Final proposals without an explainer page
+
+These are short enough that mipland.com has no page for them. Facts below were
+checked on November 29, 2026 against the specs at revision `fb172f8`, the
+official release notes and the public RPC endpoints.
+
+- **MIP-2: Increase Contract Code Size Limit.** Final. Sets the maximum
+  contract code size to 131,072 bytes (128 KB, up from Ethereum's 24,576) and
+  the maximum initcode size to 262,144 bytes (256 KB, up from 49,152). The
+  200 gas per byte deposit cost and the initcode word cost are unchanged, and
+  there is no extra gas for loading large code. Mainnet and testnet both
+  accept a 131,072-byte contract and reject 131,073 bytes. The release notes
+  show the 128 KB limit arriving with the MONAD_TWO revision in March 2025,
+  before MIP-2 was written in February 2026.
+  [Spec](https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-2.md).
+- **MIP-5: Fusaka EIP Activation.** Final, active on Monad mainnet since the
+  MONAD_NINE upgrade on March 19, 2026. Activates three EIPs from Ethereum's
+  Fusaka upgrade: EIP-7823 (upper bounds for MODEXP inputs), EIP-7883 (MODEXP
+  gas cost increase) and EIP-7939 (the `CLZ` count-leading-zeros opcode). It
+  leaves out EIP-7951 (already active on Monad), the consensus and data
+  availability EIPs (7594, 7917, 7918), and EIP-7825 and EIP-7934, because
+  Monad sets its own transaction gas limit (30M) and block size (2 MB).
+  [Spec](https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-5.md).
+- **MIP-6: MONAD_NINE Network Upgrade.** Final. A meta proposal that defines
+  the MONAD_NINE upgrade as MIP-3, MIP-4 and MIP-5, activated on testnet on
+  March 10, 2026 and on mainnet on March 19, 2026, both at 14:30 UTC.
+  [Spec](https://github.com/monad-crypto/MIPs/blob/fb172f8b85f85156c463f2496b056fc030c6b16c/MIPs/MIP-6.md).
+
 Other proposals in the monad-crypto/MIPs repository have no explainer on
 mipland.com yet. The home page lists every MIP and MRC with its current
 status.
